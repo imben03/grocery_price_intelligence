@@ -3,8 +3,31 @@
 * Question: what pricing "personalities" do stores have?
 * e.g. always cheap / promo-driven / premium / volatile
 *
-* Run 01_anova_store_type.sps first (it loads the data and
-* creates the coded variables), or re-run its GET DATA block.
+* Runs on its own: it loads the data fresh, so re-running it never
+* clashes with variables saved by an earlier run.
+* If you move the project folder, update the file paths in this script.
+
+GET DATA
+  /TYPE=TXT
+  /FILE="C:\Users\USER\Downloads\grocery_price_intelligence\data\processed\spss_premise_features.csv"
+  /ENCODING='UTF8'
+  /DELIMITERS=","
+  /QUALIFIER='"'
+  /ARRANGEMENT=DELIMITED
+  /FIRSTCASE=2
+  /VARIABLES=
+    premise_code F8.0
+    premise_type A40
+    chain A40
+    state A40
+    district A60
+    price_index F8.3
+    price_index_volatility F8.3
+    share_deep_discount F8.4
+    n_items F8.0
+    n_weeks F8.0
+    n_item_weeks F8.0.
+EXECUTE.
 
 * Keep stores with enough data.
 SELECT IF (n_item_weeks >= 50).
@@ -15,10 +38,13 @@ DESCRIPTIVES VARIABLES=price_index price_index_volatility share_deep_discount
   /SAVE
   /STATISTICS=MEAN STDDEV MIN MAX.
 
-* Step 1: hierarchical clustering on a sample to choose k.
-* Look at the dendrogram / agglomeration schedule for a big jump.
+* Step 1: hierarchical clustering on a ~20% random sample to choose k.
+* Ward on all ~2,500 stores is slow and the dendrogram unreadable.
+* Look for the big jump in the Coefficients column of the schedule.
+* (SAMPLE n FROM m needs m = the real case count, so a proportion is safer.)
+SET SEED=20261211.
 TEMPORARY.
-SAMPLE 500 FROM 99999.
+SAMPLE .20.
 CLUSTER Zprice_index Zprice_index_volatility Zshare_deep_discount
   /METHOD WARD
   /MEASURE=SEUCLID
@@ -37,6 +63,10 @@ QUICK CLUSTER Zprice_index Zprice_index_volatility Zshare_deep_discount
 MEANS TABLES=price_index price_index_volatility share_deep_discount n_items BY price_cluster
   /CELLS=MEAN COUNT STDDEV.
 
+* Borong has only a handful of stores, which leaves expected counts
+* below 5 and breaks the chi-square test, so it is left out here.
+TEMPORARY.
+SELECT IF (premise_type <> "Borong").
 CROSSTABS
   /TABLES=premise_type BY price_cluster
   /CELLS=COUNT ROW
