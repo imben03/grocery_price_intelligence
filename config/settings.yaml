@@ -22,6 +22,12 @@ item_keywords:
   - "IKAN"           # fish
   - "SAYUR"          # vegetables
 
+# The SAS input is a subset so it uploads to SAS OnDemand quickly.
+# SQL and Python still use every focus item and month.
+sas_export:
+  recent_months: 6   # keep only the latest N months
+  top_items: 25      # keep the N focus items with the most price records
+
 # File locations (relative to the project root)
 paths:
   raw: "data/raw"
