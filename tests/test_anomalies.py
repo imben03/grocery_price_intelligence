@@ -12,6 +12,13 @@ def test_robust_zscore_flags_a_single_spike():
     assert (z.drop(6).abs() < Z_THRESHOLD).all()
 
 
+def test_small_moves_in_sticky_prices_are_not_extreme():
+    # Mostly unchanged weeks give a MAD near zero; without the floor a
+    # 2% change would score far above the threshold.
+    changes = pd.Series([0.0] * 20 + [0.001, -0.001, 0.02])
+    assert abs(robust_zscore(changes).iloc[-1]) < Z_THRESHOLD
+
+
 def test_robust_zscore_handles_flat_series():
     z = robust_zscore(pd.Series([0.0] * 10))
     assert (z == 0).all()

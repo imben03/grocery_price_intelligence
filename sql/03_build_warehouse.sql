@@ -1,5 +1,6 @@
 -- Star schema: fact_price plus item, premise and date dimensions.
--- {item_regex} comes from item_keywords in config/settings.yaml.
+-- {item_regex} and {exclude_regex} come from item_keywords and
+-- item_exclude_keywords in config/settings.yaml.
 -- Lookup column names follow DOSM's tables; if they rename one, fix it here.
 
 -- dim_item
@@ -10,7 +11,8 @@ SELECT
     unit,
     item_group,
     item_category,
-    regexp_matches(upper(item), '{item_regex}') AS is_focus_item
+    regexp_matches(upper(item), '{item_regex}')
+        AND NOT regexp_matches(upper(item), '{exclude_regex}') AS is_focus_item
 FROM staging.lookup_item
 WHERE item_code IS NOT NULL AND item_code <> -1;
 

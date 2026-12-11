@@ -6,6 +6,11 @@ Two methods side by side, so they can be compared in notebook 06:
   - robust z-score of the weekly % change (simple and easy to explain)
   - Isolation Forest on change and volatility features
 
+Most grocery prices sit still for weeks, so the typical weekly change is
+close to zero and a plain z-score turns a 2% move into an "extreme" one.
+Three guards keep the flags meaningful: a floor on the MAD, a minimum
+size of move, and a minimum number of stores behind the weekly price.
+
 Output: data/processed/price_anomalies.parquet
 """
 
@@ -23,18 +28,21 @@ log = logging.getLogger(__name__)
 
 SERIES_KEYS = ["item_code", "state"]
 Z_THRESHOLD = 3.5  # Iglewicz & Hoaglin's usual cut-off for modified z-scores
+MAD_FLOOR = 0.01  # treat weekly changes as varying by at least 1 point
+MIN_ABS_CHANGE = 0.10  # a "spike" must move the price by 10% or more
+MIN_PREMISES = 3  # a median from one or two stores is too easily skewed
 CONTAMINATION = 0.01
 MIN_ROWS_FOR_FOREST = 50
 FOREST_FEATURES = ["pct_change_1w", "pct_change_4w", "volatility_8w"]
 
 
-def robust_zscore(x: pd.Series) -> pd.Series:
+def robust_zscore(x: pd.Series, mad_floor: float = MAD_FLOOR) -> pd.Series:
     """Modified z-score based on the median and MAD, so one spike can't hide itself."""
     median = x.median()
     mad = (x - median).abs().median()
-    if mad == 0 or np.isnan(mad):
+    if np.isnan(mad):
         return pd.Series(0.0, index=x.index)
-    return 0.6745 * (x - median) / mad
+    return 0.6745 * (x - median) / max(mad, mad_floor)
 
 
 def add_change_features(df: pd.DataFrame) -> pd.DataFrame:
@@ -62,9 +70,12 @@ def flag_isolation_forest(df: pd.DataFrame) -> pd.Series:
 def main() -> pd.DataFrame:
     df = add_change_features(query("SELECT * FROM marts.item_week_state"))
 
+    reliable = df["n_premises"] >= MIN_PREMISES
+    big_move = df["pct_change_1w"].abs() >= MIN_ABS_CHANGE
+
     df["z_change"] = df.groupby(SERIES_KEYS)["pct_change_1w"].transform(robust_zscore)
-    df["flag_zscore"] = df["z_change"].abs() > Z_THRESHOLD
-    df["flag_iforest"] = flag_isolation_forest(df)
+    df["flag_zscore"] = (df["z_change"].abs() > Z_THRESHOLD) & big_move & reliable
+    df["flag_iforest"] = flag_isolation_forest(df) & reliable
     df["flag_both"] = df["flag_zscore"] & df["flag_iforest"]
 
     dest = project_path("processed") / "price_anomalies.parquet"

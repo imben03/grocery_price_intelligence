@@ -27,7 +27,11 @@ SAS_OUTPUT_FILE = "sas_clean_weekly.csv"
 _REGEX_SPECIAL = re.compile(r"([.^$*+?()\[\]{}|\\])")
 
 
-def item_pattern(keywords: Iterable[str]) -> str:
+MATCH_ALL = ".*"
+MATCH_NOTHING = "$^"  # item names are never empty, so this never matches
+
+
+def item_pattern(keywords: Iterable[str], if_empty: str = MATCH_ALL) -> str:
     """Regex that matches any of the keywords, safe inside a SQL string literal.
 
     re.escape() isn't used because it also escapes spaces, and DuckDB's regex
@@ -35,7 +39,7 @@ def item_pattern(keywords: Iterable[str]) -> str:
     """
     parts = [_REGEX_SPECIAL.sub(r"\\\1", kw.strip().upper()) for kw in keywords if kw.strip()]
     if not parts:
-        return ".*"
+        return if_empty
     return "|".join(parts).replace("'", "''")
 
 
@@ -48,6 +52,7 @@ def build() -> int:
         "raw": project_path("raw").as_posix(),
         "interim": interim_dir.as_posix(),
         "item_regex": item_pattern(cfg.get("item_keywords") or []),
+        "exclude_regex": item_pattern(cfg.get("item_exclude_keywords") or [], MATCH_NOTHING),
     }
 
     with connect() as con:

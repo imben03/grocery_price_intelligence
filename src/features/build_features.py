@@ -64,7 +64,7 @@ def attach_fuel(prices: pd.DataFrame, fuel: pd.DataFrame) -> pd.DataFrame:
 
 
 def add_features(df: pd.DataFrame) -> pd.DataFrame:
-    """Lag, rolling and calendar features, plus the forecast target.
+    """Lag, change, stickiness and calendar features, plus the forecast target.
 
     Expects one row per item/state/week sorted by week within each series.
     Every feature only uses information available at week_start.
@@ -76,13 +76,23 @@ def add_features(df: pd.DataFrame) -> pd.DataFrame:
         df[f"price_lag_{lag}"] = price.shift(lag)
 
     # Shift by one first so the current week's price isn't in its own average.
-    df[f"price_roll_mean_{ROLLING_WEEKS}"] = price.transform(
-        lambda s: s.shift(1).rolling(ROLLING_WEEKS).mean()
-    )
-    df[f"price_roll_std_{ROLLING_WEEKS}"] = price.transform(
-        lambda s: s.shift(1).rolling(ROLLING_WEEKS).std()
-    )
-    df["pct_change_4w"] = df["median_price"] / df["price_lag_4"] - 1
+    roll_mean = price.transform(lambda s: s.shift(1).rolling(ROLLING_WEEKS).mean())
+    roll_std = price.transform(lambda s: s.shift(1).rolling(ROLLING_WEEKS).std())
+    df[f"price_roll_mean_{ROLLING_WEEKS}"] = roll_mean
+    df[f"price_roll_std_{ROLLING_WEEKS}"] = roll_std
+
+    # Scale-free versions, so one model can learn from RM 3 onions and
+    # RM 30 rice at the same time.
+    for lag in LAG_WEEKS:
+        df[f"change_{lag}w"] = df["median_price"] / df[f"price_lag_{lag}"] - 1
+    df["vs_roll_mean"] = df["median_price"] / roll_mean - 1
+    df["roll_cv"] = roll_std / roll_mean
+
+    # Grocery prices are sticky: how long a price has held says a lot about
+    # whether it is about to move.
+    changed = price.diff().fillna(0).ne(0)
+    run_id = changed.groupby([df[k] for k in SERIES_KEYS], observed=True).cumsum()
+    df["weeks_since_change"] = df.groupby([*SERIES_KEYS, run_id], observed=True).cumcount()
 
     df["week_of_year"] = df["week_start"].dt.isocalendar().week.astype(int)
     df["month"] = df["week_start"].dt.month

@@ -22,6 +22,14 @@ item_keywords:
   - "IKAN"           # fish
   - "SAYUR"          # vegetables
 
+# Items whose names contain a keyword above but aren't that food.
+# Found by checking the matches in notebooks 03 and 06.
+item_exclude_keywords:
+  - "SANTAN"         # coconut milk ("Ayam Brand" matched AYAM)
+  - "SERBUK KARI"    # curry powder (matched AYAM and IKAN)
+  - "TEMBIKAI"       # honeydew melon, "tembikai susu" (matched SUSU)
+  - "CERELAC"        # baby cereal (matched BERAS)
+
 # The SAS input is a subset so it uploads to SAS OnDemand quickly.
 # SQL and Python still use every focus item and month.
 sas_export:

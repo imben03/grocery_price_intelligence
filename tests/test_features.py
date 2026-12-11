@@ -55,3 +55,22 @@ def test_fuel_is_carried_forward_without_crossing_series(weekly_prices):
     fuel = pd.DataFrame({"week_start": [pd.Timestamp("2026-01-05")], "fuel_ron95": [1.99]})
     out = attach_fuel(weekly_prices, fuel)
     assert out["fuel_ron95"].eq(1.99).all()
+
+
+def test_weeks_since_change_counts_unchanged_weeks():
+    df = pd.DataFrame(
+        {
+            "week_start": pd.date_range("2026-01-05", periods=6, freq="W-MON"),
+            "item_code": 1,
+            "state": "Johor",
+            "median_price": [5.0, 5.0, 5.0, 6.0, 6.0, 6.0],
+        }
+    )
+    out = add_features(df)
+    assert out["weeks_since_change"].tolist() == [0, 1, 2, 0, 1, 2]
+
+
+def test_change_features_are_scale_free(weekly_prices):
+    out = add_features(weekly_prices)
+    row = out[out["item_code"] == 1].iloc[5]
+    assert row["change_1w"] == pytest.approx(row["median_price"] / row["price_lag_1"] - 1)
