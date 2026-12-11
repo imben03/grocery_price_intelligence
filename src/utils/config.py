@@ -1,28 +1,29 @@
-"""Load project settings and resolve paths from the project root."""
-from __future__ import annotations
+"""Project paths and settings.
+
+Anything you might want to change (dates, items, file locations) lives in
+config/settings.yaml, so the code itself never hard-codes it.
+"""
 
 from pathlib import Path
 
 import yaml
 
-# src/utils/config.py -> project root is two levels above src/
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 SETTINGS_FILE = PROJECT_ROOT / "config" / "settings.yaml"
 
 
 def load_settings() -> dict:
-    """Read config/settings.yaml into a dict."""
-    with open(SETTINGS_FILE, encoding="utf-8") as f:
-        return yaml.safe_load(f)
+    # Read fresh every time so edits show up without restarting a notebook.
+    with SETTINGS_FILE.open(encoding="utf-8") as fh:
+        return yaml.safe_load(fh)
 
 
 def project_path(key: str) -> Path:
-    """Return an absolute path for a key under `paths:` in settings.yaml.
+    """Absolute path for an entry under ``paths:`` in settings.yaml.
 
-    Example: project_path("raw") -> <project>/data/raw
+    Folders are created on first use so callers can write to them straight away.
     """
-    settings = load_settings()
-    path = PROJECT_ROOT / settings["paths"][key]
-    if path.suffix == "":  # it's a folder
+    path = PROJECT_ROOT / load_settings()["paths"][key]
+    if not path.suffix:
         path.mkdir(parents=True, exist_ok=True)
     return path

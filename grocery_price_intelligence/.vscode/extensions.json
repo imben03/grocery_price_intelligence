@@ -1,9 +1,0 @@
-{
-  "recommendations": [
-    "ms-python.python",
-    "ms-toolsai.jupyter",
-    "sas.sas-lsp",
-    "mtxr.sqltools",
-    "yzhang.markdown-all-in-one"
-  ]
-}

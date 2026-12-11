@@ -1,22 +1,26 @@
 """Build the model table for price forecasting.
 
-One row = one item, in one state, in one week.
-Target = median price HORIZON weeks ahead.
-
-Usage:
     python -m src.features.build_features
-Output:
-    data/processed/model_table.parquet
+
+One row per item, state and week. The target is the median price
+HORIZON_WEEKS ahead. Output: data/processed/model_table.parquet
 """
-from __future__ import annotations
+
+import logging
 
 import pandas as pd
 
 from src.utils.config import project_path
 from src.utils.db import query
+from src.utils.log import configure_logging
 
-HORIZON = 4               # forecast 4 weeks ahead
-LAGS = [1, 2, 4, 8, 12]   # weeks of past prices used as features
+log = logging.getLogger(__name__)
+
+HORIZON_WEEKS = 4
+LAG_WEEKS = (1, 2, 4, 8, 12)
+ROLLING_WEEKS = 4
+SERIES_KEYS = ["item_code", "state"]
+FUEL_COLUMNS = ("ron95", "diesel")
 
 
 def load_weekly_prices() -> pd.DataFrame:
@@ -25,62 +29,84 @@ def load_weekly_prices() -> pd.DataFrame:
     return df
 
 
-def load_fuel_weekly() -> pd.DataFrame | None:
-    """Weekly RON95 / diesel prices, if fetch_datagovmy has been run.
-
-    Column names depend on the data.gov.my dataset - print them once in
-    notebook 04 and adjust FUEL_COLUMNS if needed.
-    """
+def load_weekly_fuel() -> pd.DataFrame | None:
+    """Weekly average RON95 and diesel prices, or None if they aren't available."""
     path = project_path("raw") / "fuelprice.parquet"
     if not path.exists():
-        print("  fuelprice.parquet not found - skipping fuel features")
+        log.warning("fuelprice.parquet not found, building without fuel features")
         return None
+
     fuel = pd.read_parquet(path)
-    if "series_type" in fuel.columns:            # keep price levels, not changes
+    if "series_type" in fuel.columns:
+        # The dataset also holds week-on-week changes; we only want price levels.
         fuel = fuel[fuel["series_type"] == "level"]
-    fuel_columns = [c for c in ("ron95", "diesel") if c in fuel.columns]
-    if not fuel_columns:
-        print(f"  fuel columns not recognised: {list(fuel.columns)}")
+
+    columns = [c for c in FUEL_COLUMNS if c in fuel.columns]
+    if not columns:
+        log.warning("no fuel price columns found in %s", list(fuel.columns))
         return None
+
+    # Align to Monday-start weeks, the same as DuckDB's date_trunc('week', ...)
     fuel["week_start"] = pd.to_datetime(fuel["date"]).dt.to_period("W-SUN").dt.start_time
-    return fuel.groupby("week_start")[fuel_columns].mean().add_prefix("fuel_").reset_index()
+    weekly = fuel.groupby("week_start", as_index=False)[columns].mean()
+    return weekly.rename(columns={c: f"fuel_{c}" for c in columns})
+
+
+def attach_fuel(prices: pd.DataFrame, fuel: pd.DataFrame) -> pd.DataFrame:
+    """Join fuel prices on week, carrying the last known price forward.
+
+    The fill happens on the weekly fuel series before the join, so values
+    never leak from one item's rows into another's.
+    """
+    weeks = pd.DataFrame({"week_start": sorted(prices["week_start"].unique())})
+    fuel = weeks.merge(fuel, on="week_start", how="outer").sort_values("week_start").ffill()
+    return prices.merge(fuel, on="week_start", how="left")
 
 
 def add_features(df: pd.DataFrame) -> pd.DataFrame:
-    g = df.groupby(["item_code", "state"])["median_price"]
+    """Lag, rolling and calendar features, plus the forecast target.
 
-    for lag in LAGS:
-        df[f"price_lag_{lag}"] = g.shift(lag)
-    df["price_roll_mean_4"] = g.transform(lambda s: s.shift(1).rolling(4).mean())
-    df["price_roll_std_4"] = g.transform(lambda s: s.shift(1).rolling(4).std())
+    Expects one row per item/state/week sorted by week within each series.
+    Every feature only uses information available at week_start.
+    """
+    df = df.copy()
+    price = df.groupby(SERIES_KEYS, observed=True)["median_price"]
+
+    for lag in LAG_WEEKS:
+        df[f"price_lag_{lag}"] = price.shift(lag)
+
+    # Shift by one first so the current week's price isn't in its own average.
+    df[f"price_roll_mean_{ROLLING_WEEKS}"] = price.transform(
+        lambda s: s.shift(1).rolling(ROLLING_WEEKS).mean()
+    )
+    df[f"price_roll_std_{ROLLING_WEEKS}"] = price.transform(
+        lambda s: s.shift(1).rolling(ROLLING_WEEKS).std()
+    )
     df["pct_change_4w"] = df["median_price"] / df["price_lag_4"] - 1
 
     df["week_of_year"] = df["week_start"].dt.isocalendar().week.astype(int)
     df["month"] = df["week_start"].dt.month
 
-    # Target: price HORIZON weeks from now
-    df["target_price"] = g.shift(-HORIZON)
+    df["target_price"] = price.shift(-HORIZON_WEEKS)
     return df
 
 
 def main() -> pd.DataFrame:
     df = load_weekly_prices()
-    fuel = load_fuel_weekly()
+
+    fuel = load_weekly_fuel()
     if fuel is not None:
-        # Fill fuel prices forward week by week, then attach to every row
-        all_weeks = pd.DataFrame({"week_start": sorted(df["week_start"].unique())})
-        fuel = all_weeks.merge(fuel, on="week_start", how="outer").sort_values("week_start").ffill()
-        df = df.merge(fuel, on="week_start", how="left")
+        df = attach_fuel(df, fuel)
 
     df = add_features(df)
-    df["state"] = df["state"].astype("category")
-    df["item_code"] = df["item_code"].astype("category")
+    df[SERIES_KEYS] = df[SERIES_KEYS].astype("category")
 
     dest = project_path("processed") / "model_table.parquet"
     df.to_parquet(dest, index=False)
-    print(f"  saved {dest.name}: {len(df):,} rows, {df.shape[1]} columns")
+    log.info("saved %s: %s rows, %d columns", dest.name, f"{len(df):,}", df.shape[1])
     return df
 
 
 if __name__ == "__main__":
+    configure_logging()
     main()

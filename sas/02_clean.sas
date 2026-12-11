@@ -1,14 +1,12 @@
-/* ============================================================
-   02_clean.sas
+/* 02_clean.sas
    Data management: duplicates, unit standardisation, outliers.
    Input : gpi.raw_weekly   (from 01_import.sas)
-   Output: gpi.clean_weekly
-   ============================================================ */
+   Output: gpi.clean_weekly */
 
 %let home = ~/gpi;
 libname gpi "&home";
 
-/* ---- 1. Remove exact duplicate rows ---- */
+/* 1. Remove exact duplicate rows */
 proc sort data=gpi.raw_weekly out=work.dedup nodupkey dupout=work.dups;
     by item_code premise_code week_start;
 run;
@@ -19,7 +17,7 @@ proc sql;
 quit;
 title;
 
-/* ---- 2. Standardise units ----
+/* 2. Standardise units.
    PriceCatcher units are text such as '1kg', '500g', '10 biji', '1 liter'.
    Convert each price to a price per standard unit (per kg, per litre,
    per piece) so items sold in different pack sizes can be compared.
@@ -52,7 +50,7 @@ data work.std_units;
     price_per_std_unit = avg_price / std_qty;
 run;
 
-/* ---- 3. Outliers: flag prices far from the item's median ---- */
+/* 3. Outliers: flag prices far from the item's median */
 proc means data=work.std_units noprint nway;
     class item_code;
     var price_per_std_unit;

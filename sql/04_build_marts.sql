@@ -1,9 +1,6 @@
--- ============================================================
--- 04_build_marts.sql
--- Analysis-ready tables. Only focus items, outliers excluded.
--- ============================================================
+-- Analysis-ready tables. Focus items only, flagged outliers left out.
 
--- Base view used by every mart below
+-- Every mart below starts from this view.
 CREATE OR REPLACE VIEW marts.v_focus_prices AS
 SELECT
     f.date,
@@ -27,7 +24,7 @@ JOIN warehouse.dim_date    d USING (date)
 WHERE i.is_focus_item AND NOT f.is_outlier;
 
 
--- 1) Weekly price per item per state  -> ML forecasting, Power BI trends
+-- Weekly price per item and state: forecasting and Power BI trends
 CREATE OR REPLACE TABLE marts.item_week_state AS
 SELECT
     week_start,
@@ -43,7 +40,7 @@ FROM marts.v_focus_prices
 GROUP BY ALL;
 
 
--- 2) Weekly price per item per store  -> SAS input
+-- Weekly price per item and store: the SAS input
 CREATE OR REPLACE TABLE marts.item_week_premise AS
 SELECT
     week_start,
@@ -61,8 +58,8 @@ FROM marts.v_focus_prices
 GROUP BY ALL;
 
 
--- 3) Store price index: 100 = national median for the same item and week
---    Below 100 = cheaper than typical, above 100 = pricier
+-- Store price index. 100 is the national median for the same item and week,
+-- so 95 means a store is typically 5% cheaper.
 CREATE OR REPLACE TABLE marts.premise_price_index AS
 WITH national AS (
     SELECT week_start, item_code, median(avg_price) AS national_median
@@ -84,17 +81,17 @@ SELECT
     any_value(district)     AS district,
     avg(rel_price)          AS price_index,
     stddev_samp(rel_price)  AS price_index_volatility,
-    -- share of item-weeks priced at least 10% below national median
+    -- share of item-weeks at least 10% under the national median
     avg(CASE WHEN rel_price <= 90 THEN 1 ELSE 0 END) AS share_deep_discount,
     count(DISTINCT item_code)  AS n_items,
     count(DISTINCT week_start) AS n_weeks,
     count(*)                   AS n_item_weeks
 FROM relative
 GROUP BY premise_code
-HAVING count(*) >= 20;   -- ignore stores with too little data
+HAVING count(*) >= 20;  -- too few observations to say anything useful
 
 
--- 4) Monthly change per item per state  -> "Top price movers" posts
+-- Month-on-month change per item and state, for the monthly movers post
 CREATE OR REPLACE TABLE marts.item_month_change AS
 WITH monthly AS (
     SELECT month_start, item_code, item_name, unit, state,
@@ -110,7 +107,7 @@ FROM monthly
 WINDOW w AS (PARTITION BY item_code, state ORDER BY month_start);
 
 
--- 5) Chain-level index by week  -> Power BI chain comparison
+-- Weekly price index per chain, for the Power BI chain comparison
 CREATE OR REPLACE TABLE marts.chain_week_index AS
 WITH national AS (
     SELECT week_start, item_code, median(avg_price) AS national_median

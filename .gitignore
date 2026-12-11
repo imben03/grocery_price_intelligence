@@ -26,3 +26,8 @@ Thumbs.db
 
 # Secrets
 .env
+
+# Tooling caches and partial downloads
+.pytest_cache/
+.ruff_cache/
+*.part

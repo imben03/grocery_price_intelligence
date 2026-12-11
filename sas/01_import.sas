@@ -1,11 +1,9 @@
-/* ============================================================
-   01_import.sas
+/* 01_import.sas
    Import the weekly store-level price file exported by Python.
 
    Before running (SAS OnDemand for Academics / SAS Studio):
      1. In SAS Studio, create a folder: Files (Home) > gpi
-     2. Upload data/interim/sas_input.csv into that folder
-   ============================================================ */
+     2. Upload data/interim/sas_input.csv into that folder */
 
 %let home = ~/gpi;                 /* change if you used another folder */
 

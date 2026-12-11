@@ -1,13 +1,14 @@
-"""Train and evaluate a 4-week-ahead price forecast.
+"""Train and evaluate the 4-week-ahead price forecast.
 
-Compares LightGBM against a naive baseline ("price stays the same").
-Uses a TIME-BASED split: train on older weeks, test on the most recent
-weeks, so the model never sees the future during training.
-
-Usage:
     python -m src.models.train_forecast
+
+LightGBM is compared against a naive baseline that assumes the price
+stays where it is. The split is by time: train on older weeks, test on
+the most recent ones, with a gap so training targets can't overlap the
+test period.
 """
-from __future__ import annotations
+
+import logging
 
 import joblib
 import lightgbm as lgb
@@ -15,58 +16,74 @@ import numpy as np
 import pandas as pd
 from sklearn.metrics import mean_absolute_error
 
-from src.features.build_features import HORIZON
+from src.features.build_features import HORIZON_WEEKS, LAG_WEEKS
 from src.utils.config import PROJECT_ROOT, project_path
+from src.utils.log import configure_logging
+
+log = logging.getLogger(__name__)
 
 TEST_WEEKS = 12
-DROP = ["week_start", "item_name", "unit", "target_price", "avg_price", "n_obs"]
+TARGET = "target_price"
+NON_FEATURES = {"week_start", "item_name", "unit", "avg_price", "n_obs", TARGET}
+MODEL_FILE = PROJECT_ROOT / "models" / "lgbm_price_forecast.joblib"
+
+LGBM_PARAMS = {
+    "n_estimators": 600,
+    "learning_rate": 0.03,
+    "num_leaves": 31,
+    "subsample": 0.8,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.8,
+    "random_state": 42,
+    "verbose": -1,
+}
 
 
-def mape(y_true, y_pred) -> float:
-    y_true, y_pred = np.asarray(y_true), np.asarray(y_pred)
+def mape(y_true: pd.Series, y_pred: np.ndarray) -> float:
+    y_true = np.asarray(y_true, dtype=float)
     return float(np.mean(np.abs((y_true - y_pred) / y_true)) * 100)
 
 
-def split(df: pd.DataFrame):
-    df = df.dropna(subset=["target_price", "price_lag_12"])
+def time_split(df: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
+    # Drop the warm-up weeks where the longest lag is still empty.
+    df = df.dropna(subset=[TARGET, f"price_lag_{max(LAG_WEEKS)}"])
     cutoff = df["week_start"].max() - pd.Timedelta(weeks=TEST_WEEKS)
-    # Leave a HORIZON-week gap so training targets don't overlap the test period
-    train = df[df["week_start"] <= cutoff - pd.Timedelta(weeks=HORIZON)]
+    gap = pd.Timedelta(weeks=HORIZON_WEEKS)
+
+    train = df[df["week_start"] <= cutoff - gap]
     test = df[df["week_start"] > cutoff]
     return train, test
 
 
-def main() -> dict:
+def evaluate(y_true: pd.Series, y_pred: np.ndarray) -> dict[str, float]:
+    return {"MAE": mean_absolute_error(y_true, y_pred), "MAPE": mape(y_true, y_pred)}
+
+
+def main() -> dict[str, dict[str, float]]:
     df = pd.read_parquet(project_path("processed") / "model_table.parquet")
-    train, test = split(df)
-    features = [c for c in df.columns if c not in DROP]
-    print(f"  train rows {len(train):,} | test rows {len(test):,} | features {len(features)}")
+    train, test = time_split(df)
+    features = [c for c in df.columns if c not in NON_FEATURES]
+    log.info("train %d rows, test %d rows, %d features", len(train), len(test), len(features))
 
-    # Baseline: assume the price in 4 weeks equals today's price
-    baseline = test["median_price"]
-
-    model = lgb.LGBMRegressor(
-        n_estimators=600, learning_rate=0.03, num_leaves=31,
-        subsample=0.8, subsample_freq=1, colsample_bytree=0.8, random_state=42,
-    )
-    model.fit(train[features], train["target_price"])
-    pred = model.predict(test[features])
+    model = lgb.LGBMRegressor(**LGBM_PARAMS)
+    model.fit(train[features], train[TARGET])
+    predictions = model.predict(test[features])
 
     results = {
-        "baseline_MAE": mean_absolute_error(test["target_price"], baseline),
-        "baseline_MAPE": mape(test["target_price"], baseline),
-        "lightgbm_MAE": mean_absolute_error(test["target_price"], pred),
-        "lightgbm_MAPE": mape(test["target_price"], pred),
+        "baseline": evaluate(test[TARGET], test["median_price"].to_numpy()),
+        "lightgbm": evaluate(test[TARGET], predictions),
     }
-    for k, v in results.items():
-        print(f"  {k:15s} {v:.3f}")
+    for name, scores in results.items():
+        log.info("%-9s MAE %.3f  MAPE %.2f%%", name, scores["MAE"], scores["MAPE"])
 
-    out = PROJECT_ROOT / "models" / "lgbm_price_forecast.joblib"
-    joblib.dump({"model": model, "features": features}, out)
-    test.assign(pred_price=pred).to_parquet(project_path("processed") / "forecast_test.parquet", index=False)
-    print(f"  saved {out.name} and forecast_test.parquet")
+    joblib.dump({"model": model, "features": features}, MODEL_FILE)
+    test.assign(pred_price=predictions).to_parquet(
+        project_path("processed") / "forecast_test.parquet", index=False
+    )
+    log.info("saved %s and forecast_test.parquet", MODEL_FILE.name)
     return results
 
 
 if __name__ == "__main__":
+    configure_logging()
     main()

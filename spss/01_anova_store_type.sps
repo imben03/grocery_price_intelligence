@@ -1,17 +1,15 @@
 * Encoding: UTF-8.
-* ============================================================
 * 01_anova_store_type.sps
 * Question: are some store types (hypermarket, mini market,
 * wet market ...) significantly cheaper than others?
 *
 * Input : data/processed/spss_premise_features.csv
 *         (one row per store, created by python -m src.export_marts)
-* Change the path below to where the project sits on your computer.
-* ============================================================.
+* If you move the project folder, update the file paths in this script.
 
 GET DATA
   /TYPE=TXT
-  /FILE="C:\projects\grocery-price-intelligence\data\processed\spss_premise_features.csv"
+  /FILE="C:\Users\USER\Downloads\grocery_price_intelligence\data\processed\spss_premise_features.csv"
   /ENCODING='UTF8'
   /DELIMITERS=","
   /QUALIFIER='"'
@@ -36,31 +34,31 @@ AUTORECODE VARIABLES=premise_type state chain
   /INTO premise_type_n state_n chain_n
   /PRINT.
 
-* ---- Descriptives ----.
+* Descriptives.
 EXAMINE VARIABLES=price_index BY premise_type_n
   /PLOT BOXPLOT HISTOGRAM NPPLOT
   /STATISTICS DESCRIPTIVES
   /NOTOTAL.
 
-* ---- H1: price index differs by store type ----.
+* H1: price index differs by store type.
 * Welch test is reported in case variances are unequal.
 ONEWAY price_index BY premise_type_n
   /STATISTICS DESCRIPTIVES HOMOGENEITY WELCH
   /PLOT MEANS
   /POSTHOC=TUKEY GH ALPHA(0.05).
 
-* ---- H2: store type AND state together (two-way ANOVA) ----.
+* H2: store type AND state together (two-way ANOVA).
 UNIANOVA price_index BY premise_type_n state_n
   /METHOD=SSTYPE(3)
   /PRINT=ETASQ DESCRIPTIVE HOMOGENEITY
   /EMMEANS=TABLES(premise_type_n)
   /DESIGN=premise_type_n state_n premise_type_n*state_n.
 
-* ---- Non-parametric check (if normality fails) ----.
+* Non-parametric check (if normality fails).
 NPTESTS
   /INDEPENDENT TEST (price_index) GROUP (premise_type_n) KRUSKAL_WALLIS(COMPARE=PAIRWISE).
 
 * Save output for the GitHub repo.
 OUTPUT EXPORT
   /CONTENTS EXPORT=VISIBLE
-  /XLSX DOCUMENTFILE="C:\projects\grocery-price-intelligence\spss\output\01_anova_results.xlsx".
+  /XLSX DOCUMENTFILE="C:\Users\USER\Downloads\grocery_price_intelligence\spss\output\01_anova_results.xlsx".

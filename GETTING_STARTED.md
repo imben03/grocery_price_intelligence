@@ -1,15 +1,15 @@
 # Getting started (your working guide, not for the portfolio)
 
 ## 1. Set up VS Code (once)
-1. Unzip the project to a simple path, e.g. `C:\projects\grocery-price-intelligence`
-   (the SPSS syntax uses this path; change it there if yours differs).
+1. The project lives in `C:\Users\USER\Downloads\grocery_price_intelligence`.
+   The SPSS syntax uses this path, so update it there if you move the folder.
 2. VS Code → **File → Open Folder** → pick the project folder.
 3. Install the recommended extensions when VS Code asks (Python, Jupyter, SAS, SQLTools).
 4. Open a terminal (**Ctrl + `**) and run:
    ```bash
    python -m venv .venv
-   .venv\Scripts\activate          # Mac/Linux: source .venv/bin/activate
-   pip install -r requirements.txt
+   .\.venv\Scripts\Activate.ps1    # PowerShell. Mac/Linux: source .venv/bin/activate
+   pip install -r requirements-dev.txt
    ```
 5. Open any notebook → top right **Select Kernel** → choose `.venv`.
 
@@ -35,13 +35,14 @@ git init
 git add .
 git commit -m "Project scaffold"
 git branch -M main
-git remote add origin https://github.com/<your-username>/grocery-price-intelligence.git
+git remote add origin https://github.com/imben03/grocery_price_intelligence.git
 git push -u origin main
 ```
 The monthly refresh (`.github/workflows/monthly_refresh.yml`) then runs on its own.
 Start it once by hand: GitHub → **Actions → Monthly data refresh → Run workflow**.
 
 ## 4. Habits that make the repo look professional
+- Run `ruff check . && ruff format . && pytest` before each commit. GitHub runs the same checks.
 - Commit after each step with a clear message (`Add SAS unit standardisation`).
 - Before committing a notebook, **Restart & Run All** so outputs are in order.
 - Move code you reuse from notebooks into `src/`.

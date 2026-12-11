@@ -1,8 +1,5 @@
--- ============================================================
--- analysis/price_by_chain.sql
--- Which chains are cheapest, overall and per state?
--- Run in a notebook:  query(open('../sql/analysis/price_by_chain.sql').read())
--- ============================================================
+-- Which chains are cheapest, overall and within each state?
+-- In a notebook: query((ROOT / "sql/analysis/price_by_chain.sql").read_text())
 
 SELECT
     chain,

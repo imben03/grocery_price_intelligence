@@ -1,11 +1,9 @@
-/* ============================================================
-   03_weekly_panel.sas
+/* 03_weekly_panel.sas
    Build the final weekly panel and export it back to Python.
    Input : gpi.clean_weekly   (from 02_clean.sas)
    Output: sas_clean_weekly.csv -> download it and save as
            data/interim/sas_clean_weekly.csv in the project,
-           then run:  python run_pipeline.py --skip-download
-   ============================================================ */
+           then run:  python run_pipeline.py --skip-download */
 
 %let home = ~/gpi;
 libname gpi "&home";

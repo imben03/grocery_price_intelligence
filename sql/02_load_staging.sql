@@ -1,8 +1,5 @@
--- ============================================================
--- 02_load_staging.sql
--- Load raw Parquet files into staging tables, unchanged.
--- {raw} is filled in by run_pipeline.py with the data/raw path.
--- ============================================================
+-- Raw Parquet files into staging, unchanged apart from column types.
+-- {raw} is filled in by src/warehouse.py.
 
 -- All monthly price files in one table (DuckDB reads the * pattern)
 CREATE OR REPLACE TABLE staging.prices AS

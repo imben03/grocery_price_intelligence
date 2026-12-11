@@ -1,13 +1,8 @@
--- ============================================================
--- 03_build_warehouse.sql
--- Star schema: fact_price + dim_item + dim_premise + dim_date
--- {item_regex} comes from item_keywords in config/settings.yaml
---
--- Column names below follow the DOSM lookup tables. If DOSM renames
--- a column, check it in notebooks/01_data_overview.ipynb and edit here.
--- ============================================================
+-- Star schema: fact_price plus item, premise and date dimensions.
+-- {item_regex} comes from item_keywords in config/settings.yaml.
+-- Lookup column names follow DOSM's tables; if they rename one, fix it here.
 
--- ---------- dim_item ----------
+-- dim_item
 CREATE OR REPLACE TABLE warehouse.dim_item AS
 SELECT
     CAST(item_code AS INTEGER) AS item_code,
@@ -19,7 +14,7 @@ SELECT
 FROM staging.lookup_item
 WHERE item_code IS NOT NULL AND item_code <> -1;
 
--- ---------- dim_premise ----------
+-- dim_premise
 CREATE OR REPLACE TABLE warehouse.dim_premise AS
 SELECT
     CAST(premise_code AS INTEGER) AS premise_code,
@@ -28,7 +23,7 @@ SELECT
     premise_type,
     state,
     district,
-    -- Chain name from the store name (extend this list as you explore)
+    -- Chain from the store name; extend as you find more chains
     CASE
         WHEN upper(premise) LIKE '%LOTUS%'       THEN 'LOTUS''S'
         WHEN upper(premise) LIKE '%AEON BIG%'    THEN 'AEON BIG'
@@ -45,10 +40,10 @@ SELECT
 FROM staging.lookup_premise
 WHERE premise_code IS NOT NULL AND premise_code <> -1;
 
--- ---------- fact_price ----------
--- Removes exact duplicates and non-positive prices, and flags
--- likely data-entry errors (more than 5x or less than 1/5 of the
--- item's median price) instead of deleting them.
+-- fact_price
+-- Drops exact duplicates and non-positive prices. Likely typos (over 5x or
+-- under a fifth of the item's median) are flagged rather than deleted, so
+-- the decision stays visible downstream.
 CREATE OR REPLACE TABLE warehouse.fact_price AS
 WITH clean AS (
     SELECT DISTINCT date, premise_code, item_code, price
@@ -69,7 +64,7 @@ SELECT
 FROM clean c
 JOIN item_median m USING (item_code);
 
--- ---------- dim_date ----------
+-- dim_date
 CREATE OR REPLACE TABLE warehouse.dim_date AS
 SELECT
     CAST(d AS DATE)                    AS date,

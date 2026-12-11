@@ -1,0 +1,23 @@
+[project]
+name = "grocery-price-intelligence"
+version = "0.1.0"
+description = "Analytics on live Malaysian grocery prices (PriceCatcher)"
+requires-python = ">=3.10"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "N"]
+ignore = ["N806"]  # allow X for feature matrices
+
+[tool.ruff.lint.per-file-ignores]
+"notebooks/*" = ["E402"]  # imports from src/ come after the sys.path line
+
+[tool.ruff.lint.isort]
+known-first-party = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
