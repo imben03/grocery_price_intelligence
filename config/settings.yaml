@@ -1,0 +1,41 @@
+# ------------------------------------------------------------
+# Project settings - change these instead of editing code
+# ------------------------------------------------------------
+
+# Months of PriceCatcher data to download (YYYY-MM, inclusive)
+start_month: "2025-01"
+end_month: "2026-12"
+
+# Items to focus on. Matched (case-insensitive) against the item name
+# in the PriceCatcher item lookup. Item names are in Malay.
+# Run notebooks/01_data_overview.ipynb first and adjust this list.
+# Leave empty ([]) to keep every item.
+item_keywords:
+  - "BERAS"          # rice
+  - "TELUR"          # eggs
+  - "AYAM"           # chicken
+  - "MINYAK MASAK"   # cooking oil
+  - "GULA"           # sugar
+  - "TEPUNG"         # flour
+  - "SUSU"           # milk
+  - "BAWANG"         # onion
+  - "IKAN"           # fish
+  - "SAYUR"          # vegetables
+
+# File locations (relative to the project root)
+paths:
+  raw: "data/raw"
+  interim: "data/interim"
+  processed: "data/processed"
+  sample: "data/sample"
+  warehouse: "data/grocery.duckdb"
+  sql: "sql"
+
+# Data sources
+sources:
+  pricecatcher_url: "https://storage.data.gov.my/pricecatcher/pricecatcher_{month}.parquet"
+  lookup_item_url: "https://storage.data.gov.my/pricecatcher/lookup_item.parquet"
+  lookup_premise_url: "https://storage.data.gov.my/pricecatcher/lookup_premise.parquet"
+  datagovmy_api: "https://api.data.gov.my/data-catalogue"
+  fuel_dataset_id: "fuelprice"
+  fx_dataset_id: "exchangerates"
