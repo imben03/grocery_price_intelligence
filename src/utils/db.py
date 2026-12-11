@@ -7,13 +7,27 @@ from pathlib import Path
 import duckdb
 import pandas as pd
 
-from src.utils.config import PROJECT_ROOT, project_path
+from src.utils.config import PROJECT_ROOT, load_settings, project_path
 
 log = logging.getLogger(__name__)
 
 
 def connect(read_only: bool = False) -> duckdb.DuckDBPyConnection:
-    return duckdb.connect(str(project_path("warehouse")), read_only=read_only)
+    """Open the warehouse with a memory cap and a spill folder.
+
+    Without a cap DuckDB aims for most of the machine's RAM, and on a laptop
+    with a browser and notebooks open the OS refuses the allocation. With a
+    cap it writes intermediate results to temp_directory instead.
+    """
+    settings = load_settings().get("duckdb", {})
+    config = {
+        "memory_limit": str(settings.get("memory_limit", "3GB")),
+        "threads": int(settings.get("threads", 4)),
+        "temp_directory": project_path("tmp").as_posix(),
+        # Results don't need to keep input order, and tracking it costs memory.
+        "preserve_insertion_order": False,
+    }
+    return duckdb.connect(str(project_path("warehouse")), read_only=read_only, config=config)
 
 
 def run_sql_file(

@@ -1,0 +1,1595 @@
+<!DOCTYPE html>
+<html class="ods_09086CF6-F993-C841-BFF8-493798F6F365" lang="en" xml:lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta charset="utf-8"/>
+<meta content="SAS V.04.00" name="generator"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data: ;"/>
+<title>Results:01_import.sas</title>
+<style>
+/*<![CDATA[*/
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .body.c section > table, .ods_09086CF6-F993-C841-BFF8-493798F6F365 .body.c section > pre, .ods_09086CF6-F993-C841-BFF8-493798F6F365 .body.c div > table,
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .body.c div > pre, .ods_09086CF6-F993-C841-BFF8-493798F6F365 .body.c article > table, .ods_09086CF6-F993-C841-BFF8-493798F6F365 .body.c article > pre,
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .body.j section > table, .ods_09086CF6-F993-C841-BFF8-493798F6F365 .body.j section > pre, .ods_09086CF6-F993-C841-BFF8-493798F6F365 .body.j div > table,
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .body.j div > pre, .ods_09086CF6-F993-C841-BFF8-493798F6F365 .body.j article > table, .ods_09086CF6-F993-C841-BFF8-493798F6F365 .body.j article > pre,
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .body.c p.note, .ods_09086CF6-F993-C841-BFF8-493798F6F365 .body.c p.warning, .ods_09086CF6-F993-C841-BFF8-493798F6F365 .body.c p.error, .ods_09086CF6-F993-C841-BFF8-493798F6F365 .body.c p.fatal,
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .body.j p.note, .ods_09086CF6-F993-C841-BFF8-493798F6F365 .body.j p.warning, .ods_09086CF6-F993-C841-BFF8-493798F6F365 .body.j p.error, .ods_09086CF6-F993-C841-BFF8-493798F6F365 .body.j p.fatal,
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .body.c > table.layoutcontainer, .ods_09086CF6-F993-C841-BFF8-493798F6F365 .body.j > table.layoutcontainer { margin-left: auto; margin-right: auto }
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .layoutregion.l table, .ods_09086CF6-F993-C841-BFF8-493798F6F365 .layoutregion.l pre, .ods_09086CF6-F993-C841-BFF8-493798F6F365 .layoutregion.l p.note,
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .layoutregion.l p.warning, .ods_09086CF6-F993-C841-BFF8-493798F6F365 .layoutregion.l p.error, .ods_09086CF6-F993-C841-BFF8-493798F6F365 .layoutregion.l p.fatal { margin-left: 0 }
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .layoutregion.c table, .ods_09086CF6-F993-C841-BFF8-493798F6F365 .layoutregion.c pre, .ods_09086CF6-F993-C841-BFF8-493798F6F365 .layoutregion.c p.note,
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .layoutregion.c p.warning, .ods_09086CF6-F993-C841-BFF8-493798F6F365 .layoutregion.c p.error, .ods_09086CF6-F993-C841-BFF8-493798F6F365 .layoutregion.c p.fatal { margin-left: auto; margin-right: auto }
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .layoutregion.r table, .ods_09086CF6-F993-C841-BFF8-493798F6F365 .layoutregion.r pre, .ods_09086CF6-F993-C841-BFF8-493798F6F365 .layoutregion.r p.note,
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .layoutregion.r table, .ods_09086CF6-F993-C841-BFF8-493798F6F365 .layoutregion.r pre, .ods_09086CF6-F993-C841-BFF8-493798F6F365 .layoutregion.r p.note,
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .layoutregion.r p.warning, .ods_09086CF6-F993-C841-BFF8-493798F6F365 .layoutregion.r p.error, .ods_09086CF6-F993-C841-BFF8-493798F6F365 .layoutregion.r p.fatal { margin-right: 0 }
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 article, .ods_09086CF6-F993-C841-BFF8-493798F6F365 aside, .ods_09086CF6-F993-C841-BFF8-493798F6F365 details, .ods_09086CF6-F993-C841-BFF8-493798F6F365 figcaption, .ods_09086CF6-F993-C841-BFF8-493798F6F365 figure, .ods_09086CF6-F993-C841-BFF8-493798F6F365 footer, .ods_09086CF6-F993-C841-BFF8-493798F6F365 header, .ods_09086CF6-F993-C841-BFF8-493798F6F365 hgroup, .ods_09086CF6-F993-C841-BFF8-493798F6F365 nav, .ods_09086CF6-F993-C841-BFF8-493798F6F365 section { display: block }
+html.ods_09086CF6-F993-C841-BFF8-493798F6F365 { font-size: 100% }
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .body { margin: 1em; font-size: 13px; line-height: 1.231 }
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 sup { position: relative; vertical-align: baseline; bottom: 0.25em; font-size: 0.8em }
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 sub { position: relative; vertical-align: baseline; top: 0.25em; font-size: 0.8em }
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 ul, .ods_09086CF6-F993-C841-BFF8-493798F6F365 ol { margin: 1em 0; padding: 0 0 0 40px }
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 dd { margin: 0 0 0 40px }
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 nav ul, .ods_09086CF6-F993-C841-BFF8-493798F6F365 nav ol { list-style: none; list-style-image: none; margin: 0; padding: 0 }
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 img { border: 0; vertical-align: middle }
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 svg:not(:root) { overflow: hidden }
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 figure { margin: 0 }
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 table { border-collapse: collapse; border-spacing: 0 }
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .layoutcontainer { border-collapse: separate; border-spacing: 0 }
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 p { margin-top: 0; text-align: left }
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 h1.heading1 { text-align: left }
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 h2.heading2 { text-align: left }
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 h3.heading3 { text-align: left }
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 h4.heading4 { text-align: left }
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 h5.heading5 { text-align: left }
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 h6.heading6 { text-align: left }
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 span { text-align: left }
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 table { margin-bottom: 1em }
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 td, .ods_09086CF6-F993-C841-BFF8-493798F6F365 th { text-align: left; padding: 3px 6px; vertical-align: top }
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 td[class$="fixed"], .ods_09086CF6-F993-C841-BFF8-493798F6F365 th[class$="fixed"] { white-space: pre }
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 section, .ods_09086CF6-F993-C841-BFF8-493798F6F365 article { padding-top: 1px; padding-bottom: 8px }
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 hr.pagebreak { height: 0px; border: 0; border-bottom: 1px solid #c0c0c0; margin: 1em 0 }
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .stacked-value { text-align: left; display: block }
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .stacked-cell > .stacked-value, .ods_09086CF6-F993-C841-BFF8-493798F6F365 td.data > td.data, .ods_09086CF6-F993-C841-BFF8-493798F6F365 th.data > td.data, .ods_09086CF6-F993-C841-BFF8-493798F6F365 th.data > th.data, .ods_09086CF6-F993-C841-BFF8-493798F6F365 td.data > th.data, .ods_09086CF6-F993-C841-BFF8-493798F6F365 th.header > th.header { border: 0 }
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .stacked-cell > div.data { border-width: 0 }
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .systitleandfootercontainer { white-space: nowrap; margin-bottom: 1em }
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .systitleandfootercontainer > p { margin: 0 }
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .systitleandfootercontainer > p > span { display: inline-block; width: 100%; white-space: normal }
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .batch { display: table }
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .toc { display: none }
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .proc_note_group, .ods_09086CF6-F993-C841-BFF8-493798F6F365 .proc_title_group { margin-bottom: 1em }
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 p.proctitle { margin: 0 }
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 p.note, .ods_09086CF6-F993-C841-BFF8-493798F6F365 p.warning, .ods_09086CF6-F993-C841-BFF8-493798F6F365 p.error, .ods_09086CF6-F993-C841-BFF8-493798F6F365 p.fatal { display: table }
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .notebanner, .ods_09086CF6-F993-C841-BFF8-493798F6F365 .warnbanner, .ods_09086CF6-F993-C841-BFF8-493798F6F365 .errorbanner, .ods_09086CF6-F993-C841-BFF8-493798F6F365 .fatalbanner,
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .notecontent, .ods_09086CF6-F993-C841-BFF8-493798F6F365 .warncontent, .ods_09086CF6-F993-C841-BFF8-493798F6F365 .errorcontent, .ods_09086CF6-F993-C841-BFF8-493798F6F365 .fatalcontent { display: table-cell; padding: 0.5em }
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .notebanner, .ods_09086CF6-F993-C841-BFF8-493798F6F365 .warnbanner, .ods_09086CF6-F993-C841-BFF8-493798F6F365 .errorbanner, .ods_09086CF6-F993-C841-BFF8-493798F6F365 .fatalbanner { padding-right: 0 }
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .body > div > ol li { text-align: left }
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .beforecaption > h4 { margin-top: 0; margin-bottom: 0 }
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .c { text-align: center }
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .r { text-align: right }
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .l { text-align: left }
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .j { text-align: justify }
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .d { text-align: right }
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .b { vertical-align: bottom }
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .m { vertical-align: middle }
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .t { vertical-align: top }
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .accessiblecaption {
+    background-color: #ffffff;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 9pt;
+    font-style: normal;
+    font-weight: normal;
+}
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 a:active { color: #626f80 }
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .aftercaption {
+    background-color: #ffffff;
+    border-spacing: 0;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 9pt;
+    font-style: normal;
+    font-weight: bold;
+    padding-top: 4pt;
+}
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .batch > colgroup {
+    border-left: 1px solid #1d2025;
+    border-right: 1px solid #1d2025;
+}
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .batch > tbody, .ods_09086CF6-F993-C841-BFF8-493798F6F365 .batch > thead, .ods_09086CF6-F993-C841-BFF8-493798F6F365 .batch > tfoot {
+    border-top: 1px solid #1d2025;
+    border-bottom: 1px solid #1d2025;
+}
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .batch { border: hidden; }
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .batch {
+    background-color: #ffffff;
+    border: 1px solid #1d2025;
+    border-collapse: separate;
+    border-spacing: 1px;
+    color: #1d2025;
+    font-family: 'SAS Monospace', 'Courier New', Courier, monospace;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: normal;
+    padding: 7px;
+    }
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .beforecaption {
+    background-color: #ffffff;
+    border-spacing: 0;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 9pt;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .body {
+    background-color: #ffffff;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 10.5pt;
+    font-style: normal;
+    font-weight: normal;
+    margin-left: 8px;
+    margin-right: 8px;
+}
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .bodydate {
+    background-color: #ffffff;
+    border-spacing: 0;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 10.5pt;
+    font-style: normal;
+    font-weight: normal;
+    text-align: right;
+    vertical-align: top;
+    width: 100%;
+}
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .bycontentfolder {
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 10.5pt;
+    font-style: normal;
+    font-weight: normal;
+    list-style-type: none;
+    margin-left: 6pt;
+}
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .byline {
+    background-color: #ffffff;
+    border-spacing: 0;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 9pt;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .bylinecontainer > col, .ods_09086CF6-F993-C841-BFF8-493798F6F365 .bylinecontainer > colgroup > col, .ods_09086CF6-F993-C841-BFF8-493798F6F365 .bylinecontainer > colgroup, .ods_09086CF6-F993-C841-BFF8-493798F6F365 .bylinecontainer > tr, .ods_09086CF6-F993-C841-BFF8-493798F6F365 .bylinecontainer > * > tr, .ods_09086CF6-F993-C841-BFF8-493798F6F365 .bylinecontainer > thead, .ods_09086CF6-F993-C841-BFF8-493798F6F365 .bylinecontainer > tbody, .ods_09086CF6-F993-C841-BFF8-493798F6F365 .bylinecontainer > tfoot { border: none; }
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .bylinecontainer {
+    background-color: #ffffff;
+    border: none;
+    border-spacing: 1px;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 10.5pt;
+    font-style: normal;
+    font-weight: normal;
+    width: 100%;
+}
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .caption {
+    background-color: #ffffff;
+    border-spacing: 0;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 9pt;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .cell, .ods_09086CF6-F993-C841-BFF8-493798F6F365 .container {
+    background-color: #ffffff;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 10.5pt;
+    font-style: normal;
+    font-weight: normal;
+}
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .contentfolder, .ods_09086CF6-F993-C841-BFF8-493798F6F365 .contentitem {
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 10.5pt;
+    font-style: normal;
+    font-weight: normal;
+    list-style-type: none;
+    margin-left: 6pt;
+}
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .contentproclabel, .ods_09086CF6-F993-C841-BFF8-493798F6F365 .contentprocname {
+    background-color: #ffffff;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 9pt;
+    font-style: normal;
+    font-weight: normal;
+}
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .contents {
+    background-color: #ffffff;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 10.5pt;
+    font-style: normal;
+    font-weight: normal;
+    list-style-type: decimal;
+    margin-left: 8px;
+    margin-right: 8px;
+}
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .contentsdate {
+    background-color: #ffffff;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 10.5pt;
+    font-style: normal;
+    font-weight: normal;
+    width: 100%;
+}
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .contenttitle {
+    background-color: #ffffff;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 9pt;
+    font-style: italic;
+    font-weight: bold;
+}
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .continued {
+    background-color: #ffffff;
+    border-spacing: 0;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 9pt;
+    font-style: normal;
+    font-weight: bold;
+    width: 100%;
+}
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .data {
+    background-color: #ffffff;
+    border: 1px solid #ebedef;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 10.5pt;
+    font-style: normal;
+    font-weight: normal;
+}
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .dataemphasis {
+    background-color: #ffffff;
+    border-color: #c1c1c1;
+    border-style: solid;
+    border-width: 0 1px 1px 0;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 9pt;
+    font-style: italic;
+    font-weight: normal;
+}
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .dataemphasisfixed {
+    background-color: #ffffff;
+    border-color: #c1c1c1;
+    border-style: solid;
+    border-width: 0 1px 1px 0;
+    color: #1d2025;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 9pt;
+    font-style: italic;
+    font-weight: normal;
+}
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .dataempty {
+    background-color: #ffffff;
+    border: 1px solid #ebedef;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 10.5pt;
+    font-style: normal;
+    font-weight: normal;
+}
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .datafixed {
+    background-color: #ffffff;
+    border: 1px solid #ebedef;
+    color: #1d2025;
+    font-family: 'Courier New', Courier;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: normal;
+}
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .datastrong {
+    background-color: #ffffff;
+    border: 1px solid #ebedef;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 9pt;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .datastrongfixed {
+    background-color: #ffffff;
+    border: 1px solid #ebedef;
+    color: #1d2025;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 9pt;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .date {
+    background-color: #ffffff;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 10.5pt;
+    font-style: normal;
+    font-weight: normal;
+    width: 100%;
+}
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .document {
+    background-color: #ffffff;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 10.5pt;
+    font-style: normal;
+    font-weight: normal;
+}
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .errorbanner {
+    background-color: #ffffff;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 10.5pt;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .errorcontent {
+    background-color: #ffffff;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 10.5pt;
+    font-style: normal;
+    font-weight: normal;
+}
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .errorcontentfixed {
+    background-color: #ffffff;
+    color: #1d2025;
+    font-family: 'Courier New', Courier;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: normal;
+}
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .extendedpage {
+    background-color: #ffffff;
+    border-style: solid;
+    border-width: 1pt;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 9pt;
+    font-style: italic;
+    font-weight: normal;
+    text-align: center;
+}
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .fatalbanner {
+    background-color: #ffffff;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 10.5pt;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .fatalcontent {
+    background-color: #ffffff;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 10.5pt;
+    font-style: normal;
+    font-weight: normal;
+}
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .fatalcontentfixed {
+    background-color: #ffffff;
+    color: #1d2025;
+    font-family: 'Courier New', Courier;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: normal;
+}
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .folderaction {
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 10.5pt;
+    font-style: normal;
+    font-weight: normal;
+    list-style-type: none;
+    margin-left: 6pt;
+}
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .footer {
+    background-color: #ffffff;
+    border: 1px solid #dddfe4;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 9pt;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .footeremphasis {
+    background-color: #ffffff;
+    border: 1px solid #dddfe4;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 9pt;
+    font-style: italic;
+    font-weight: normal;
+}
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .footeremphasisfixed {
+    background-color: #ffffff;
+    border: 1px solid #dddfe4;
+    color: #1d2025;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 9pt;
+    font-style: italic;
+    font-weight: normal;
+}
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .footerempty {
+    background-color: #ffffff;
+    border: 1px solid #dddfe4;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 9pt;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .footerfixed {
+    background-color: #ffffff;
+    border: 1px solid #dddfe4;
+    color: #1d2025;
+    font-family: 'Courier New', Courier;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: normal;
+}
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .footerstrong {
+    background-color: #ffffff;
+    border: 1px solid #dddfe4;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 9pt;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .footerstrongfixed {
+    background-color: #ffffff;
+    border: 1px solid #dddfe4;
+    color: #1d2025;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 9pt;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .frame {
+    background-color: #ffffff;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 10.5pt;
+    font-style: normal;
+    font-weight: normal;
+}
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .graph > colgroup {
+    border-left: 1px solid #1d2025;
+    border-right: 1px solid #1d2025;
+}
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .graph > tbody, .ods_09086CF6-F993-C841-BFF8-493798F6F365 .graph > thead, .ods_09086CF6-F993-C841-BFF8-493798F6F365 .graph > tfoot {
+    border-top: 1px solid #1d2025;
+    border-bottom: 1px solid #1d2025;
+}
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .graph { border: hidden; }
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .graph {
+    background-color: #ffffff;
+    border: 1px solid #1d2025;
+    border-collapse: separate;
+    border-spacing: 1px;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 10.5pt;
+    font-style: normal;
+    font-weight: normal;
+    }
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .header {
+    background-color: #ffffff;
+    border: 1px solid #dddfe4;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 9pt;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .headeremphasis {
+    background-color: #ffffff;
+    border: 1px solid #dddfe4;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 9pt;
+    font-style: italic;
+    font-weight: normal;
+}
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .headeremphasisfixed {
+    background-color: #ffffff;
+    border: 1px solid #dddfe4;
+    color: #1d2025;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 9pt;
+    font-style: italic;
+    font-weight: normal;
+}
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .headerempty {
+    background-color: #ffffff;
+    border: 1px solid #dddfe4;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 9pt;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .headerfixed {
+    background-color: #ffffff;
+    border: 1px solid #dddfe4;
+    color: #1d2025;
+    font-family: 'Courier New', Courier;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: normal;
+}
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .headersandfooters {
+    background-color: #ffffff;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 9pt;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .headerstrong {
+    background-color: #ffffff;
+    border: 1px solid #dddfe4;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 9pt;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .headerstrongfixed {
+    background-color: #ffffff;
+    border: 1px solid #dddfe4;
+    color: #1d2025;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 9pt;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .heading1 {
+    background-color: #ffffff;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 34pt;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .heading2 {
+    background-color: #ffffff;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 27pt;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .heading3 {
+    background-color: #ffffff;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 21pt;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .heading4 {
+    background-color: #ffffff;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 17pt;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .heading5 {
+    background-color: #ffffff;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 11pt;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .heading6 {
+    background-color: #ffffff;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 9pt;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .index {
+    background-color: #ffffff;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 10.5pt;
+    font-style: normal;
+    font-weight: normal;
+}
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .indexaction, .ods_09086CF6-F993-C841-BFF8-493798F6F365 .indexitem {
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 10.5pt;
+    font-style: normal;
+    font-weight: normal;
+    list-style-type: none;
+    margin-left: 6pt;
+}
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .indexprocname {
+    background-color: #ffffff;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 9pt;
+    font-style: normal;
+    font-weight: normal;
+}
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .indextitle {
+    background-color: #ffffff;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 9pt;
+    font-style: italic;
+    font-weight: bold;
+}
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .layoutcontainer, .ods_09086CF6-F993-C841-BFF8-493798F6F365 .layoutregion {
+    border-width: 0;
+    border-spacing: 30px;
+}
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .linecontent {
+    background-color: #ffffff;
+    border: 1px solid #ebedef;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 10.5pt;
+    font-style: normal;
+    font-weight: normal;
+}
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 a:link { color: #525f70 }
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .list {
+    background-color: #ffffff;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 10.5pt;
+    font-style: normal;
+    font-weight: normal;
+    list-style-type: disc;
+}
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .list10 {
+    background-color: #ffffff;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 10.5pt;
+    font-style: normal;
+    font-weight: normal;
+    list-style-type: square;
+}
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .list2 {
+    background-color: #ffffff;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 10.5pt;
+    font-style: normal;
+    font-weight: normal;
+    list-style-type: circle;
+}
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .list3, .ods_09086CF6-F993-C841-BFF8-493798F6F365 .list4, .ods_09086CF6-F993-C841-BFF8-493798F6F365 .list5, .ods_09086CF6-F993-C841-BFF8-493798F6F365 .list6, .ods_09086CF6-F993-C841-BFF8-493798F6F365 .list7, .ods_09086CF6-F993-C841-BFF8-493798F6F365 .list8, .ods_09086CF6-F993-C841-BFF8-493798F6F365 .list9 {
+    background-color: #ffffff;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 10.5pt;
+    font-style: normal;
+    font-weight: normal;
+    list-style-type: square;
+}
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .listitem {
+    background-color: #ffffff;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 10.5pt;
+    font-style: normal;
+    font-weight: normal;
+    list-style-type: disc;
+}
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .listitem10 {
+    background-color: #ffffff;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 10.5pt;
+    font-style: normal;
+    font-weight: normal;
+    list-style-type: square;
+}
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .listitem2 {
+    background-color: #ffffff;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 10.5pt;
+    font-style: normal;
+    font-weight: normal;
+    list-style-type: circle;
+}
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .listitem3, .ods_09086CF6-F993-C841-BFF8-493798F6F365 .listitem4, .ods_09086CF6-F993-C841-BFF8-493798F6F365 .listitem5, .ods_09086CF6-F993-C841-BFF8-493798F6F365 .listitem6, .ods_09086CF6-F993-C841-BFF8-493798F6F365 .listitem7, .ods_09086CF6-F993-C841-BFF8-493798F6F365 .listitem8, .ods_09086CF6-F993-C841-BFF8-493798F6F365 .listitem9 {
+    background-color: #ffffff;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 10.5pt;
+    font-style: normal;
+    font-weight: normal;
+    list-style-type: square;
+}
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .note {
+    background-color: #ffffff;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 10.5pt;
+    font-style: normal;
+    font-weight: normal;
+}
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .notebanner {
+    background-color: #ffffff;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 10.5pt;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .notecontent {
+    background-color: #ffffff;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 10.5pt;
+    font-style: normal;
+    font-weight: normal;
+}
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .notecontentfixed {
+    background-color: #ffffff;
+    color: #1d2025;
+    font-family: 'Courier New', Courier;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: normal;
+}
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .output > colgroup {
+    border-left: 1px solid #1d2025;
+    border-right: 1px solid #1d2025;
+}
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .output > tbody, .ods_09086CF6-F993-C841-BFF8-493798F6F365 .output > thead, .ods_09086CF6-F993-C841-BFF8-493798F6F365 .output > tfoot {
+    border-top: 1px solid #1d2025;
+    border-bottom: 1px solid #1d2025;
+}
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .output { border: hidden; }
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .output {
+    background-color: #ffffff;
+    border: 1px solid #1d2025;
+    border-collapse: separate;
+    border-spacing: 1px;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 10.5pt;
+    font-style: normal;
+    font-weight: normal;
+    }
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .pageno {
+    background-color: #ffffff;
+    border-spacing: 0;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 9pt;
+    font-style: normal;
+    font-weight: bold;
+    text-align: right;
+    vertical-align: top;
+}
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .pages {
+    background-color: #ffffff;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 10.5pt;
+    font-style: normal;
+    font-weight: normal;
+    list-style-type: decimal;
+    margin-left: 8px;
+    margin-right: 8px;
+}
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .pagesdate {
+    background-color: #ffffff;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 10.5pt;
+    font-style: normal;
+    font-weight: normal;
+    width: 100%;
+}
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .pagesitem {
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 10.5pt;
+    font-style: normal;
+    font-weight: normal;
+    list-style-type: none;
+    margin-left: 6pt;
+}
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .pagesproclabel, .ods_09086CF6-F993-C841-BFF8-493798F6F365 .pagesprocname {
+    background-color: #ffffff;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 9pt;
+    font-style: normal;
+    font-weight: normal;
+}
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .pagestitle {
+    background-color: #ffffff;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 9pt;
+    font-style: italic;
+    font-weight: bold;
+}
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .paragraph {
+    background-color: #ffffff;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 10.5pt;
+    font-style: normal;
+    font-weight: normal;
+}
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .parskip > col, .ods_09086CF6-F993-C841-BFF8-493798F6F365 .parskip > colgroup > col, .ods_09086CF6-F993-C841-BFF8-493798F6F365 .parskip > colgroup, .ods_09086CF6-F993-C841-BFF8-493798F6F365 .parskip > tr, .ods_09086CF6-F993-C841-BFF8-493798F6F365 .parskip > * > tr, .ods_09086CF6-F993-C841-BFF8-493798F6F365 .parskip > thead, .ods_09086CF6-F993-C841-BFF8-493798F6F365 .parskip > tbody, .ods_09086CF6-F993-C841-BFF8-493798F6F365 .parskip > tfoot { border: none; }
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .parskip {
+    border: none;
+    border-spacing: 0;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 9pt;
+    font-style: normal;
+    font-weight: bold;
+    }
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .prepage {
+    background-color: #ffffff;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 10.5pt;
+    font-style: normal;
+    font-weight: normal;
+    text-align: left;
+}
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .proctitle {
+    background-color: #ffffff;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 9pt;
+    font-style: normal;
+    font-weight: normal;
+}
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .proctitlefixed {
+    background-color: #ffffff;
+    color: #1d2025;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 9pt;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .rowfooter {
+    background-color: #ffffff;
+    border: 1px solid #dddfe4;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 9pt;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .rowfooteremphasis {
+    background-color: #ffffff;
+    border: 1px solid #dddfe4;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 9pt;
+    font-style: italic;
+    font-weight: normal;
+}
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .rowfooteremphasisfixed {
+    background-color: #ffffff;
+    border: 1px solid #dddfe4;
+    color: #1d2025;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 9pt;
+    font-style: italic;
+    font-weight: normal;
+}
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .rowfooterempty {
+    background-color: #ffffff;
+    border: 1px solid #dddfe4;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 9pt;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .rowfooterfixed {
+    background-color: #ffffff;
+    border: 1px solid #dddfe4;
+    color: #1d2025;
+    font-family: 'Courier New', Courier;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: normal;
+}
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .rowfooterstrong {
+    background-color: #ffffff;
+    border: 1px solid #dddfe4;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 9pt;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .rowfooterstrongfixed {
+    background-color: #ffffff;
+    border: 1px solid #dddfe4;
+    color: #1d2025;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 9pt;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .rowheader {
+    background-color: #ffffff;
+    border: 1px solid #dddfe4;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 9pt;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .rowheaderemphasis {
+    background-color: #ffffff;
+    border: 1px solid #dddfe4;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 9pt;
+    font-style: italic;
+    font-weight: normal;
+}
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .rowheaderemphasisfixed {
+    background-color: #ffffff;
+    border: 1px solid #dddfe4;
+    color: #1d2025;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 9pt;
+    font-style: italic;
+    font-weight: normal;
+}
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .rowheaderempty {
+    background-color: #ffffff;
+    border: 1px solid #dddfe4;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 9pt;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .rowheaderfixed {
+    background-color: #ffffff;
+    border: 1px solid #dddfe4;
+    color: #1d2025;
+    font-family: 'Courier New', Courier;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: normal;
+}
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .rowheaderstrong {
+    background-color: #ffffff;
+    border: 1px solid #dddfe4;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 9pt;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .rowheaderstrongfixed {
+    background-color: #ffffff;
+    border: 1px solid #dddfe4;
+    color: #1d2025;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 9pt;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .systemfooter, .ods_09086CF6-F993-C841-BFF8-493798F6F365 .systemfooter10, .ods_09086CF6-F993-C841-BFF8-493798F6F365 .systemfooter2, .ods_09086CF6-F993-C841-BFF8-493798F6F365 .systemfooter3, .ods_09086CF6-F993-C841-BFF8-493798F6F365 .systemfooter4, .ods_09086CF6-F993-C841-BFF8-493798F6F365 .systemfooter5, .ods_09086CF6-F993-C841-BFF8-493798F6F365 .systemfooter6, .ods_09086CF6-F993-C841-BFF8-493798F6F365 .systemfooter7, .ods_09086CF6-F993-C841-BFF8-493798F6F365 .systemfooter8, .ods_09086CF6-F993-C841-BFF8-493798F6F365 .systemfooter9 {
+    background-color: #ffffff;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 10.5pt;
+    font-style: normal;
+    font-weight: normal;
+}
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .systemtitle, .ods_09086CF6-F993-C841-BFF8-493798F6F365 .systemtitle10, .ods_09086CF6-F993-C841-BFF8-493798F6F365 .systemtitle2, .ods_09086CF6-F993-C841-BFF8-493798F6F365 .systemtitle3, .ods_09086CF6-F993-C841-BFF8-493798F6F365 .systemtitle4, .ods_09086CF6-F993-C841-BFF8-493798F6F365 .systemtitle5, .ods_09086CF6-F993-C841-BFF8-493798F6F365 .systemtitle6, .ods_09086CF6-F993-C841-BFF8-493798F6F365 .systemtitle7, .ods_09086CF6-F993-C841-BFF8-493798F6F365 .systemtitle8, .ods_09086CF6-F993-C841-BFF8-493798F6F365 .systemtitle9 {
+    background-color: #ffffff;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 13.5pt;
+    font-style: normal;
+    font-weight: normal;
+}
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .systitleandfootercontainer > col, .ods_09086CF6-F993-C841-BFF8-493798F6F365 .systitleandfootercontainer > colgroup > col, .ods_09086CF6-F993-C841-BFF8-493798F6F365 .systitleandfootercontainer > colgroup, .ods_09086CF6-F993-C841-BFF8-493798F6F365 .systitleandfootercontainer > tr, .ods_09086CF6-F993-C841-BFF8-493798F6F365 .systitleandfootercontainer > * > tr, .ods_09086CF6-F993-C841-BFF8-493798F6F365 .systitleandfootercontainer > thead, .ods_09086CF6-F993-C841-BFF8-493798F6F365 .systitleandfootercontainer > tbody, .ods_09086CF6-F993-C841-BFF8-493798F6F365 .systitleandfootercontainer > tfoot { border: none; }
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .systitleandfootercontainer {
+    background-color: #ffffff;
+    border: none;
+    border-spacing: 1px;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 10.5pt;
+    font-style: normal;
+    font-weight: normal;
+    width: 100%;
+}
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .table > col, .ods_09086CF6-F993-C841-BFF8-493798F6F365 .table > colgroup > col {
+    border-left: 1px solid #c1c1c1;
+    border-right: 0 solid #c1c1c1;
+}
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .table > tr, .ods_09086CF6-F993-C841-BFF8-493798F6F365 .table > * > tr {
+    border-top: 1px solid #c1c1c1;
+    border-bottom: 0 solid #c1c1c1;
+}
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .table { border: hidden; }
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .table {
+    border-color: #c1c1c1;
+    border-style: solid;
+    border-width: 1px 0 0 1px;
+    border-collapse: collapse;
+    border-spacing: 0;
+    }
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .titleandnotecontainer > col, .ods_09086CF6-F993-C841-BFF8-493798F6F365 .titleandnotecontainer > colgroup > col, .ods_09086CF6-F993-C841-BFF8-493798F6F365 .titleandnotecontainer > colgroup, .ods_09086CF6-F993-C841-BFF8-493798F6F365 .titleandnotecontainer > tr, .ods_09086CF6-F993-C841-BFF8-493798F6F365 .titleandnotecontainer > * > tr, .ods_09086CF6-F993-C841-BFF8-493798F6F365 .titleandnotecontainer > thead, .ods_09086CF6-F993-C841-BFF8-493798F6F365 .titleandnotecontainer > tbody, .ods_09086CF6-F993-C841-BFF8-493798F6F365 .titleandnotecontainer > tfoot { border: none; }
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .titleandnotecontainer {
+    background-color: #ffffff;
+    border: none;
+    border-spacing: 1px;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 10.5pt;
+    font-style: normal;
+    font-weight: normal;
+    width: 100%;
+}
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .titlesandfooters {
+    background-color: #ffffff;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 9pt;
+    font-style: normal;
+    font-weight: normal;
+}
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .usertext {
+    background-color: #ffffff;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 10.5pt;
+    font-style: normal;
+    font-weight: normal;
+}
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 a:visited { color: #626f80 }
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .warnbanner {
+    background-color: #ffffff;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 10.5pt;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .warncontent {
+    background-color: #ffffff;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 10.5pt;
+    font-style: normal;
+    font-weight: normal;
+}
+.ods_09086CF6-F993-C841-BFF8-493798F6F365 .warncontentfixed {
+    background-color: #ffffff;
+    color: #1d2025;
+    font-family: 'Courier New', Courier;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: normal;
+}
+/*]]>*/
+</style>
+</head>
+<body class="body">
+<div id="div_09086CF6-F993-C841-BFF8-493798F6F365" class="c body">
+<h1 class="body toc">Results:01_import.sas</h1>
+<section data-name="Contents" data-sec-type="proc">
+<div id="IDX" class="proc_title_group">
+<p class="c proctitle">The CONTENTS Procedure</p>
+</div>
+<h1 class="contentprocname toc">The Contents Procedure</h1>
+<section>
+<h1 class="contentfolder toc">GPI.RAW_WEEKLY</h1>
+<article aria-label="Attributes">
+<h1 class="contentitem toc">Attributes</h1>
+<table class="table" style="border-spacing: 0" aria-label="Attributes">
+<caption aria-label="Attributes"></caption>
+<colgroup><col/><col/><col/><col/></colgroup>
+<tbody>
+<tr>
+<th class="rowheader" scope="row">Data Set Name</th>
+<td class="data">GPI.RAW_WEEKLY</td>
+<th class="rowheader" scope="row">Observations</th>
+<td class="data">705936</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">Member Type</th>
+<td class="data">DATA</td>
+<th class="rowheader" scope="row">Variables</th>
+<td class="data">11</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">Engine</th>
+<td class="data">V9</td>
+<th class="rowheader" scope="row">Indexes</th>
+<td class="data">0</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">Created</th>
+<td class="data">12/11/2026 22:27:30</td>
+<th class="rowheader" scope="row">Observation Length</th>
+<td class="data">200</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">Last Modified</th>
+<td class="data">12/11/2026 22:27:30</td>
+<th class="rowheader" scope="row">Deleted Observations</th>
+<td class="data">0</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">Protection</th>
+<td class="data">&#160;</td>
+<th class="rowheader" scope="row">Compressed</th>
+<td class="data">NO</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">Data Set Type</th>
+<td class="data">&#160;</td>
+<th class="rowheader" scope="row">Sorted</th>
+<td class="data">NO</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">Label</th>
+<td class="data">&#160;</td>
+<th class="rowheader" scope="row">&#160;</th>
+<td class="data">&#160;</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">Data Representation</th>
+<td class="data">SOLARIS_X86_64, LINUX_X86_64, ALPHA_TRU64, LINUX_IA64, LINUX_POWER_64</td>
+<th class="rowheader" scope="row">&#160;</th>
+<td class="data">&#160;</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">Encoding</th>
+<td class="data">utf-8  Unicode (UTF-8)</td>
+<th class="rowheader" scope="row">&#160;</th>
+<td class="data">&#160;</td>
+</tr>
+</tbody>
+</table>
+</article>
+<article id="IDX1" aria-label="Engine/Host Information">
+<h1 class="contentitem toc">Engine/Host Information</h1>
+<table class="table" style="border-spacing: 0" aria-label="Engine/Host Information">
+<caption aria-label="Engine/Host Information"></caption>
+<colgroup><col/><col/></colgroup>
+<thead>
+<tr>
+<th class="c b header" colspan="2" scope="colgroup">Engine/Host Dependent Information</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th class="rowheader" scope="row">Data Set Page Size</th>
+<td class="data">65536</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">Number of Data Set Pages</th>
+<td class="data">2159</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">First Data Page</th>
+<td class="data">1</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">Max Obs per Page</th>
+<td class="data">327</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">Obs in First Data Page</th>
+<td class="data">311</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">Number of Data Set Repairs</th>
+<td class="data">0</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">Filename</th>
+<td class="data">/export/viya/homes/tp194765@mail.apu.edu.my/gpi/raw_weekly.sas7bdat</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">Release Created</th>
+<td class="data">V.0400M0</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">Host Created</th>
+<td class="data">Linux</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">Inode Number</th>
+<td class="data">14024790</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">Access Permission</th>
+<td class="data">rw-r--r--</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">Owner Name</th>
+<td class="data">UNKNOWN</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">File Size</th>
+<td class="data">135MB</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">File Size (bytes)</th>
+<td class="data">141557760</td>
+</tr>
+</tbody>
+</table>
+</article>
+<article id="IDX2" aria-label="Varnum">
+<h1 class="contentitem toc">Varnum</h1>
+<table class="table" style="border-spacing: 0" aria-label="Varnum">
+<caption aria-label="Varnum"></caption>
+<colgroup><col/></colgroup><colgroup><col/><col/><col/><col/><col/></colgroup>
+<thead>
+<tr>
+<th class="c b header" colspan="6" scope="colgroup">Variables in Creation Order</th>
+</tr>
+<tr>
+<th class="r b header" scope="col">#</th>
+<th class="b header" scope="col">Variable</th>
+<th class="b header" scope="col">Type</th>
+<th class="r b header" scope="col">Len</th>
+<th class="b header" scope="col">Format</th>
+<th class="b header" scope="col">Informat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th class="r rowheader" scope="row">1</th>
+<td class="data">week_start</td>
+<td class="data">Num</td>
+<td class="r data">8</td>
+<td class="data">YYMMDD10.</td>
+<td class="data">YYMMDD10.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">2</th>
+<td class="data">item_code</td>
+<td class="data">Num</td>
+<td class="r data">8</td>
+<td class="data">BEST12.</td>
+<td class="data">BEST32.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">3</th>
+<td class="data">item_name</td>
+<td class="data">Char</td>
+<td class="r data">69</td>
+<td class="data">$69.</td>
+<td class="data">$69.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">4</th>
+<td class="data">unit</td>
+<td class="data">Char</td>
+<td class="r data">7</td>
+<td class="data">$7.</td>
+<td class="data">$7.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">5</th>
+<td class="data">premise_code</td>
+<td class="data">Num</td>
+<td class="r data">8</td>
+<td class="data">BEST12.</td>
+<td class="data">BEST32.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">6</th>
+<td class="data">premise_type</td>
+<td class="data">Char</td>
+<td class="r data">24</td>
+<td class="data">$24.</td>
+<td class="data">$24.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">7</th>
+<td class="data">chain</td>
+<td class="data">Char</td>
+<td class="r data">19</td>
+<td class="data">$19.</td>
+<td class="data">$19.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">8</th>
+<td class="data">state</td>
+<td class="data">Char</td>
+<td class="r data">17</td>
+<td class="data">$17.</td>
+<td class="data">$17.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">9</th>
+<td class="data">district</td>
+<td class="data">Char</td>
+<td class="r data">24</td>
+<td class="data">$24.</td>
+<td class="data">$24.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">10</th>
+<td class="data">avg_price</td>
+<td class="data">Num</td>
+<td class="r data">8</td>
+<td class="data">BEST12.</td>
+<td class="data">BEST32.</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">11</th>
+<td class="data">n_obs</td>
+<td class="data">Num</td>
+<td class="r data">8</td>
+<td class="data">BEST12.</td>
+<td class="data">BEST32.</td>
+</tr>
+</tbody>
+</table>
+</article>
+</section>
+</section>
+<section data-name="Means" data-sec-type="proc">
+<hr class="pagebreak"/>
+<div id="IDX3" class="proc_title_group">
+<p class="c proctitle">The MEANS Procedure</p>
+</div>
+<h1 class="contentprocname toc">The Means Procedure</h1>
+<article aria-label="Summary statistics">
+<h1 class="contentitem toc">Summary statistics</h1>
+<table class="table" style="border-spacing: 0" aria-label="Summary statistics">
+<caption aria-label="Summary statistics"></caption>
+<colgroup><col/></colgroup><colgroup><col/><col/><col/><col/><col/><col/><col/></colgroup>
+<thead>
+<tr>
+<th class="b header" scope="col">Variable</th>
+<th class="r b header" scope="col">N</th>
+<th class="r b header" scope="col">N Miss</th>
+<th class="r b header" scope="col">Minimum</th>
+<th class="r b header" scope="col">25th Pctl</th>
+<th class="r b header" scope="col">Median</th>
+<th class="r b header" scope="col">75th Pctl</th>
+<th class="r b header" scope="col">Maximum</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th class="data">
+<div class="stacked-cell">
+<div>avg_price</div>
+<div>n_obs</div>
+</div>
+</th>
+<td class="r data">
+<div class="stacked-cell">
+<div class="r">705936</div>
+<div class="r">705936</div>
+</div>
+</td>
+<td class="r data">
+<div class="stacked-cell">
+<div class="r">0</div>
+<div class="r">0</div>
+</div>
+</td>
+<td class="r data">
+<div class="stacked-cell">
+<div class="r">0.80</div>
+<div class="r">1.00</div>
+</div>
+</td>
+<td class="r data">
+<div class="stacked-cell">
+<div class="r">5.90</div>
+<div class="r">1.00</div>
+</div>
+</td>
+<td class="r data">
+<div class="stacked-cell">
+<div class="r">10.00</div>
+<div class="r">3.00</div>
+</div>
+</td>
+<td class="r data">
+<div class="stacked-cell">
+<div class="r">14.57</div>
+<div class="r">6.00</div>
+</div>
+</td>
+<td class="r data">
+<div class="stacked-cell">
+<div class="r">39.99</div>
+<div class="r">7.00</div>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</article>
+</section>
+<section data-name="Freq" data-sec-type="proc">
+<hr class="pagebreak"/>
+<div id="IDX4" class="proc_title_group">
+<p class="c proctitle">The FREQ Procedure</p>
+</div>
+<h1 class="contentprocname toc">The Freq Procedure</h1>
+<section>
+<h1 class="contentfolder toc">Table premise_type</h1>
+<article aria-label="One-Way Frequencies">
+<h1 class="contentitem toc">One-Way Frequencies</h1>
+<table class="table" style="border-spacing: 0" aria-label="One-Way Frequencies">
+<caption aria-label="One-Way Frequencies"></caption>
+<colgroup><col/></colgroup><colgroup><col/><col/></colgroup>
+<thead>
+<tr>
+<th class="b header" scope="col">premise_type</th>
+<th class="r b header" scope="col">Frequency</th>
+<th class="r b header" scope="col">Percent</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th class="rowheader" scope="row">Hypermarket</th>
+<td class="r data">72877</td>
+<td class="r data">10.32</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">Kedai Runcit</th>
+<td class="r data">62843</td>
+<td class="r data">8.90</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">Pasar Basah</th>
+<td class="r data">129340</td>
+<td class="r data">18.32</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">Pasar Mini</th>
+<td class="r data">134252</td>
+<td class="r data">19.02</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">Pasar Raya / Supermarket</th>
+<td class="r data">306624</td>
+<td class="r data">43.44</td>
+</tr>
+</tbody>
+</table>
+</article>
+</section>
+<section id="IDX5">
+<h1 class="contentfolder toc">Table state</h1>
+<article aria-label="One-Way Frequencies">
+<h1 class="contentitem toc">One-Way Frequencies</h1>
+<table class="table" style="border-spacing: 0" aria-label="One-Way Frequencies">
+<caption aria-label="One-Way Frequencies"></caption>
+<colgroup><col/></colgroup><colgroup><col/><col/></colgroup>
+<thead>
+<tr>
+<th class="b header" scope="col">state</th>
+<th class="r b header" scope="col">Frequency</th>
+<th class="r b header" scope="col">Percent</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th class="rowheader" scope="row">Johor</th>
+<td class="r data">87766</td>
+<td class="r data">12.43</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">Kedah</th>
+<td class="r data">37911</td>
+<td class="r data">5.37</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">Kelantan</th>
+<td class="r data">53884</td>
+<td class="r data">7.63</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">Melaka</th>
+<td class="r data">20685</td>
+<td class="r data">2.93</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">Negeri Sembilan</th>
+<td class="r data">25681</td>
+<td class="r data">3.64</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">Pahang</th>
+<td class="r data">59298</td>
+<td class="r data">8.40</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">Perak</th>
+<td class="r data">69560</td>
+<td class="r data">9.85</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">Perlis</th>
+<td class="r data">9017</td>
+<td class="r data">1.28</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">Pulau Pinang</th>
+<td class="r data">52203</td>
+<td class="r data">7.39</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">Sabah</th>
+<td class="r data">42272</td>
+<td class="r data">5.99</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">Sarawak</th>
+<td class="r data">64484</td>
+<td class="r data">9.13</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">Selangor</th>
+<td class="r data">55630</td>
+<td class="r data">7.88</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">Terengganu</th>
+<td class="r data">39092</td>
+<td class="r data">5.54</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">W.P. Kuala Lumpur</th>
+<td class="r data">72185</td>
+<td class="r data">10.23</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">W.P. Labuan</th>
+<td class="r data">4600</td>
+<td class="r data">0.65</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">W.P. Putrajaya</th>
+<td class="r data">11668</td>
+<td class="r data">1.65</td>
+</tr>
+</tbody>
+</table>
+</article>
+</section>
+</section>
+</div>
+</body>
+</html>

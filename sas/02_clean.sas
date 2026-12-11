@@ -50,32 +50,63 @@ data work.std_units;
     price_per_std_unit = avg_price / std_qty;
 run;
 
-/* 3. Outliers: flag prices far from the item's median */
+/* 3. Outliers: Tukey's far-out fences, per item and state.
+   A price is flagged if it lies more than 3 x IQR outside the middle 50%
+   of prices for the same item in the same state. Fences are per state
+   because prices legitimately differ (e.g. Sabah vs Selangor).
+   Price-controlled items can have an IQR of zero, which would flag every
+   small deviation, so the IQR is floored at 5% of the median. */
+%let fence_k   = 3;
+%let iqr_floor = 0.05;
+
 proc means data=work.std_units noprint nway;
-    class item_code;
+    class item_code state;
     var price_per_std_unit;
     output out=work.item_stats(drop=_type_ _freq_)
-           median=med_price p1=p1_price p99=p99_price;
+           median=med_price q1=q1_price q3=q3_price;
+run;
+
+data work.item_fences;
+    set work.item_stats;
+    iqr = max(q3_price - q1_price, &iqr_floor * med_price);
+    lower_fence = q1_price - &fence_k * iqr;
+    upper_fence = q3_price + &fence_k * iqr;
 run;
 
 proc sql;
     create table gpi.clean_weekly as
     select a.*,
            b.med_price,
-           case when a.price_per_std_unit < b.p1_price
-                  or a.price_per_std_unit > b.p99_price
+           b.lower_fence,
+           b.upper_fence,
+           case when a.price_per_std_unit < b.lower_fence
+                  or a.price_per_std_unit > b.upper_fence
                 then 1 else 0 end as outlier_flag
     from work.std_units a
-    left join work.item_stats b
-      on a.item_code = b.item_code;
+    left join work.item_fences b
+      on a.item_code = b.item_code
+     and a.state = b.state;
 quit;
 
 title "Outlier share by item (top 20)";
 proc sql outobs=20;
-    select item_name, count(*) as n_rows,
-           mean(outlier_flag) format=percent8.1 as pct_outliers
+    select item_name,
+           count(*) as n_rows,
+           sum(outlier_flag) as n_outliers,
+           mean(outlier_flag) format=percent8.2 as pct_outliers
     from gpi.clean_weekly
     group by item_name
+    order by pct_outliers desc;
+quit;
+title;
+
+title "Outlier share overall and by store type";
+proc sql;
+    select premise_type,
+           count(*) as n_rows,
+           mean(outlier_flag) format=percent8.2 as pct_outliers
+    from gpi.clean_weekly
+    group by premise_type
     order by pct_outliers desc;
 quit;
 title;

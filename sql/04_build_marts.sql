@@ -1,21 +1,20 @@
 -- Analysis-ready tables. Focus items only, flagged outliers left out.
+--
+-- The heavy aggregations group by integer codes only; item and store names
+-- are joined back afterwards. Grouping 45M rows by long text columns was
+-- what pushed memory use too high on a laptop.
 
--- Every mart below starts from this view.
-CREATE OR REPLACE VIEW marts.v_focus_prices AS
+DROP VIEW IF EXISTS marts.v_focus_prices;  -- replaced by the table below
+
+-- Lean base table that every mart below starts from.
+CREATE OR REPLACE TABLE marts.focus_prices AS
 SELECT
     f.date,
     d.week_start,
     d.month_start,
     f.item_code,
-    i.item_name,
-    i.unit,
-    i.item_category,
     f.premise_code,
-    p.premise_name,
-    p.premise_type,
-    p.chain,
     p.state,
-    p.district,
     f.price
 FROM warehouse.fact_price f
 JOIN warehouse.dim_item    i USING (item_code)
@@ -26,36 +25,59 @@ WHERE i.is_focus_item AND NOT f.is_outlier;
 
 -- Weekly price per item and state: forecasting and Power BI trends
 CREATE OR REPLACE TABLE marts.item_week_state AS
+WITH weekly AS (
+    SELECT
+        week_start,
+        item_code,
+        state,
+        median(price)                AS median_price,
+        avg(price)                   AS avg_price,
+        count(DISTINCT premise_code) AS n_premises,
+        count(*)                     AS n_obs
+    FROM marts.focus_prices
+    GROUP BY week_start, item_code, state
+)
 SELECT
-    week_start,
-    item_code,
-    item_name,
-    unit,
-    state,
-    median(price)               AS median_price,
-    avg(price)                  AS avg_price,
-    count(DISTINCT premise_code) AS n_premises,
-    count(*)                    AS n_obs
-FROM marts.v_focus_prices
-GROUP BY ALL;
+    w.week_start,
+    w.item_code,
+    i.item_name,
+    i.unit,
+    w.state,
+    w.median_price,
+    w.avg_price,
+    w.n_premises,
+    w.n_obs
+FROM weekly w
+JOIN warehouse.dim_item i USING (item_code);
 
 
 -- Weekly price per item and store: the SAS input
 CREATE OR REPLACE TABLE marts.item_week_premise AS
+WITH weekly AS (
+    SELECT
+        week_start,
+        item_code,
+        premise_code,
+        avg(price) AS avg_price,
+        count(*)   AS n_obs
+    FROM marts.focus_prices
+    GROUP BY week_start, item_code, premise_code
+)
 SELECT
-    week_start,
-    item_code,
-    item_name,
-    unit,
-    premise_code,
-    premise_type,
-    chain,
-    state,
-    district,
-    avg(price) AS avg_price,
-    count(*)   AS n_obs
-FROM marts.v_focus_prices
-GROUP BY ALL;
+    w.week_start,
+    w.item_code,
+    i.item_name,
+    i.unit,
+    w.premise_code,
+    p.premise_type,
+    p.chain,
+    p.state,
+    p.district,
+    w.avg_price,
+    w.n_obs
+FROM weekly w
+JOIN warehouse.dim_item    i USING (item_code)
+JOIN warehouse.dim_premise p USING (premise_code);
 
 
 -- Store price index. 100 is the national median for the same item and week,
@@ -94,17 +116,22 @@ HAVING count(*) >= 20;  -- too few observations to say anything useful
 -- Month-on-month change per item and state, for the monthly movers post
 CREATE OR REPLACE TABLE marts.item_month_change AS
 WITH monthly AS (
-    SELECT month_start, item_code, item_name, unit, state,
-           median(price) AS median_price
-    FROM marts.v_focus_prices
-    GROUP BY ALL
+    SELECT month_start, item_code, state, median(price) AS median_price
+    FROM marts.focus_prices
+    GROUP BY month_start, item_code, state
 )
 SELECT
-    *,
-    lag(median_price) OVER w AS prev_median_price,
-    100 * (median_price / lag(median_price) OVER w - 1) AS pct_change_mom
-FROM monthly
-WINDOW w AS (PARTITION BY item_code, state ORDER BY month_start);
+    m.month_start,
+    m.item_code,
+    i.item_name,
+    i.unit,
+    m.state,
+    m.median_price,
+    lag(m.median_price) OVER w AS prev_median_price,
+    100 * (m.median_price / lag(m.median_price) OVER w - 1) AS pct_change_mom
+FROM monthly m
+JOIN warehouse.dim_item i USING (item_code)
+WINDOW w AS (PARTITION BY m.item_code, m.state ORDER BY m.month_start);
 
 
 -- Weekly price index per chain, for the Power BI chain comparison

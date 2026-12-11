@@ -1,0 +1,1336 @@
+<!DOCTYPE html>
+<html class="ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78" lang="en" xml:lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta charset="utf-8"/>
+<meta content="SAS V.04.00" name="generator"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data: ;"/>
+<title>Results:03_weekly_panel.sas</title>
+<style>
+/*<![CDATA[*/
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .body.c section > table, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .body.c section > pre, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .body.c div > table,
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .body.c div > pre, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .body.c article > table, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .body.c article > pre,
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .body.j section > table, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .body.j section > pre, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .body.j div > table,
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .body.j div > pre, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .body.j article > table, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .body.j article > pre,
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .body.c p.note, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .body.c p.warning, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .body.c p.error, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .body.c p.fatal,
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .body.j p.note, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .body.j p.warning, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .body.j p.error, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .body.j p.fatal,
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .body.c > table.layoutcontainer, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .body.j > table.layoutcontainer { margin-left: auto; margin-right: auto }
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .layoutregion.l table, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .layoutregion.l pre, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .layoutregion.l p.note,
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .layoutregion.l p.warning, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .layoutregion.l p.error, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .layoutregion.l p.fatal { margin-left: 0 }
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .layoutregion.c table, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .layoutregion.c pre, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .layoutregion.c p.note,
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .layoutregion.c p.warning, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .layoutregion.c p.error, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .layoutregion.c p.fatal { margin-left: auto; margin-right: auto }
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .layoutregion.r table, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .layoutregion.r pre, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .layoutregion.r p.note,
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .layoutregion.r table, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .layoutregion.r pre, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .layoutregion.r p.note,
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .layoutregion.r p.warning, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .layoutregion.r p.error, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .layoutregion.r p.fatal { margin-right: 0 }
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 article, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 aside, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 details, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 figcaption, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 figure, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 footer, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 header, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 hgroup, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 nav, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 section { display: block }
+html.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 { font-size: 100% }
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .body { margin: 1em; font-size: 13px; line-height: 1.231 }
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 sup { position: relative; vertical-align: baseline; bottom: 0.25em; font-size: 0.8em }
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 sub { position: relative; vertical-align: baseline; top: 0.25em; font-size: 0.8em }
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 ul, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 ol { margin: 1em 0; padding: 0 0 0 40px }
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 dd { margin: 0 0 0 40px }
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 nav ul, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 nav ol { list-style: none; list-style-image: none; margin: 0; padding: 0 }
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 img { border: 0; vertical-align: middle }
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 svg:not(:root) { overflow: hidden }
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 figure { margin: 0 }
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 table { border-collapse: collapse; border-spacing: 0 }
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .layoutcontainer { border-collapse: separate; border-spacing: 0 }
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 p { margin-top: 0; text-align: left }
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 h1.heading1 { text-align: left }
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 h2.heading2 { text-align: left }
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 h3.heading3 { text-align: left }
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 h4.heading4 { text-align: left }
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 h5.heading5 { text-align: left }
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 h6.heading6 { text-align: left }
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 span { text-align: left }
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 table { margin-bottom: 1em }
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 td, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 th { text-align: left; padding: 3px 6px; vertical-align: top }
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 td[class$="fixed"], .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 th[class$="fixed"] { white-space: pre }
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 section, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 article { padding-top: 1px; padding-bottom: 8px }
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 hr.pagebreak { height: 0px; border: 0; border-bottom: 1px solid #c0c0c0; margin: 1em 0 }
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .stacked-value { text-align: left; display: block }
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .stacked-cell > .stacked-value, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 td.data > td.data, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 th.data > td.data, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 th.data > th.data, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 td.data > th.data, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 th.header > th.header { border: 0 }
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .stacked-cell > div.data { border-width: 0 }
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .systitleandfootercontainer { white-space: nowrap; margin-bottom: 1em }
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .systitleandfootercontainer > p { margin: 0 }
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .systitleandfootercontainer > p > span { display: inline-block; width: 100%; white-space: normal }
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .batch { display: table }
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .toc { display: none }
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .proc_note_group, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .proc_title_group { margin-bottom: 1em }
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 p.proctitle { margin: 0 }
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 p.note, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 p.warning, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 p.error, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 p.fatal { display: table }
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .notebanner, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .warnbanner, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .errorbanner, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .fatalbanner,
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .notecontent, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .warncontent, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .errorcontent, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .fatalcontent { display: table-cell; padding: 0.5em }
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .notebanner, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .warnbanner, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .errorbanner, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .fatalbanner { padding-right: 0 }
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .body > div > ol li { text-align: left }
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .beforecaption > h4 { margin-top: 0; margin-bottom: 0 }
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .c { text-align: center }
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .r { text-align: right }
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .l { text-align: left }
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .j { text-align: justify }
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .d { text-align: right }
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .b { vertical-align: bottom }
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .m { vertical-align: middle }
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .t { vertical-align: top }
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .accessiblecaption {
+    background-color: #ffffff;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 9pt;
+    font-style: normal;
+    font-weight: normal;
+}
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 a:active { color: #626f80 }
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .aftercaption {
+    background-color: #ffffff;
+    border-spacing: 0;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 9pt;
+    font-style: normal;
+    font-weight: bold;
+    padding-top: 4pt;
+}
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .batch > colgroup {
+    border-left: 1px solid #1d2025;
+    border-right: 1px solid #1d2025;
+}
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .batch > tbody, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .batch > thead, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .batch > tfoot {
+    border-top: 1px solid #1d2025;
+    border-bottom: 1px solid #1d2025;
+}
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .batch { border: hidden; }
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .batch {
+    background-color: #ffffff;
+    border: 1px solid #1d2025;
+    border-collapse: separate;
+    border-spacing: 1px;
+    color: #1d2025;
+    font-family: 'SAS Monospace', 'Courier New', Courier, monospace;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: normal;
+    padding: 7px;
+    }
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .beforecaption {
+    background-color: #ffffff;
+    border-spacing: 0;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 9pt;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .body {
+    background-color: #ffffff;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 10.5pt;
+    font-style: normal;
+    font-weight: normal;
+    margin-left: 8px;
+    margin-right: 8px;
+}
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .bodydate {
+    background-color: #ffffff;
+    border-spacing: 0;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 10.5pt;
+    font-style: normal;
+    font-weight: normal;
+    text-align: right;
+    vertical-align: top;
+    width: 100%;
+}
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .bycontentfolder {
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 10.5pt;
+    font-style: normal;
+    font-weight: normal;
+    list-style-type: none;
+    margin-left: 6pt;
+}
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .byline {
+    background-color: #ffffff;
+    border-spacing: 0;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 9pt;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .bylinecontainer > col, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .bylinecontainer > colgroup > col, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .bylinecontainer > colgroup, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .bylinecontainer > tr, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .bylinecontainer > * > tr, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .bylinecontainer > thead, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .bylinecontainer > tbody, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .bylinecontainer > tfoot { border: none; }
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .bylinecontainer {
+    background-color: #ffffff;
+    border: none;
+    border-spacing: 1px;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 10.5pt;
+    font-style: normal;
+    font-weight: normal;
+    width: 100%;
+}
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .caption {
+    background-color: #ffffff;
+    border-spacing: 0;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 9pt;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .cell, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .container {
+    background-color: #ffffff;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 10.5pt;
+    font-style: normal;
+    font-weight: normal;
+}
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .contentfolder, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .contentitem {
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 10.5pt;
+    font-style: normal;
+    font-weight: normal;
+    list-style-type: none;
+    margin-left: 6pt;
+}
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .contentproclabel, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .contentprocname {
+    background-color: #ffffff;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 9pt;
+    font-style: normal;
+    font-weight: normal;
+}
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .contents {
+    background-color: #ffffff;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 10.5pt;
+    font-style: normal;
+    font-weight: normal;
+    list-style-type: decimal;
+    margin-left: 8px;
+    margin-right: 8px;
+}
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .contentsdate {
+    background-color: #ffffff;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 10.5pt;
+    font-style: normal;
+    font-weight: normal;
+    width: 100%;
+}
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .contenttitle {
+    background-color: #ffffff;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 9pt;
+    font-style: italic;
+    font-weight: bold;
+}
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .continued {
+    background-color: #ffffff;
+    border-spacing: 0;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 9pt;
+    font-style: normal;
+    font-weight: bold;
+    width: 100%;
+}
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .data {
+    background-color: #ffffff;
+    border: 1px solid #ebedef;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 10.5pt;
+    font-style: normal;
+    font-weight: normal;
+}
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .dataemphasis {
+    background-color: #ffffff;
+    border-color: #c1c1c1;
+    border-style: solid;
+    border-width: 0 1px 1px 0;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 9pt;
+    font-style: italic;
+    font-weight: normal;
+}
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .dataemphasisfixed {
+    background-color: #ffffff;
+    border-color: #c1c1c1;
+    border-style: solid;
+    border-width: 0 1px 1px 0;
+    color: #1d2025;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 9pt;
+    font-style: italic;
+    font-weight: normal;
+}
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .dataempty {
+    background-color: #ffffff;
+    border: 1px solid #ebedef;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 10.5pt;
+    font-style: normal;
+    font-weight: normal;
+}
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .datafixed {
+    background-color: #ffffff;
+    border: 1px solid #ebedef;
+    color: #1d2025;
+    font-family: 'Courier New', Courier;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: normal;
+}
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .datastrong {
+    background-color: #ffffff;
+    border: 1px solid #ebedef;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 9pt;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .datastrongfixed {
+    background-color: #ffffff;
+    border: 1px solid #ebedef;
+    color: #1d2025;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 9pt;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .date {
+    background-color: #ffffff;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 10.5pt;
+    font-style: normal;
+    font-weight: normal;
+    width: 100%;
+}
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .document {
+    background-color: #ffffff;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 10.5pt;
+    font-style: normal;
+    font-weight: normal;
+}
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .errorbanner {
+    background-color: #ffffff;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 10.5pt;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .errorcontent {
+    background-color: #ffffff;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 10.5pt;
+    font-style: normal;
+    font-weight: normal;
+}
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .errorcontentfixed {
+    background-color: #ffffff;
+    color: #1d2025;
+    font-family: 'Courier New', Courier;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: normal;
+}
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .extendedpage {
+    background-color: #ffffff;
+    border-style: solid;
+    border-width: 1pt;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 9pt;
+    font-style: italic;
+    font-weight: normal;
+    text-align: center;
+}
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .fatalbanner {
+    background-color: #ffffff;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 10.5pt;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .fatalcontent {
+    background-color: #ffffff;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 10.5pt;
+    font-style: normal;
+    font-weight: normal;
+}
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .fatalcontentfixed {
+    background-color: #ffffff;
+    color: #1d2025;
+    font-family: 'Courier New', Courier;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: normal;
+}
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .folderaction {
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 10.5pt;
+    font-style: normal;
+    font-weight: normal;
+    list-style-type: none;
+    margin-left: 6pt;
+}
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .footer {
+    background-color: #ffffff;
+    border: 1px solid #dddfe4;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 9pt;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .footeremphasis {
+    background-color: #ffffff;
+    border: 1px solid #dddfe4;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 9pt;
+    font-style: italic;
+    font-weight: normal;
+}
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .footeremphasisfixed {
+    background-color: #ffffff;
+    border: 1px solid #dddfe4;
+    color: #1d2025;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 9pt;
+    font-style: italic;
+    font-weight: normal;
+}
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .footerempty {
+    background-color: #ffffff;
+    border: 1px solid #dddfe4;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 9pt;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .footerfixed {
+    background-color: #ffffff;
+    border: 1px solid #dddfe4;
+    color: #1d2025;
+    font-family: 'Courier New', Courier;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: normal;
+}
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .footerstrong {
+    background-color: #ffffff;
+    border: 1px solid #dddfe4;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 9pt;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .footerstrongfixed {
+    background-color: #ffffff;
+    border: 1px solid #dddfe4;
+    color: #1d2025;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 9pt;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .frame {
+    background-color: #ffffff;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 10.5pt;
+    font-style: normal;
+    font-weight: normal;
+}
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .graph > colgroup {
+    border-left: 1px solid #1d2025;
+    border-right: 1px solid #1d2025;
+}
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .graph > tbody, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .graph > thead, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .graph > tfoot {
+    border-top: 1px solid #1d2025;
+    border-bottom: 1px solid #1d2025;
+}
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .graph { border: hidden; }
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .graph {
+    background-color: #ffffff;
+    border: 1px solid #1d2025;
+    border-collapse: separate;
+    border-spacing: 1px;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 10.5pt;
+    font-style: normal;
+    font-weight: normal;
+    }
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .header {
+    background-color: #ffffff;
+    border: 1px solid #dddfe4;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 9pt;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .headeremphasis {
+    background-color: #ffffff;
+    border: 1px solid #dddfe4;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 9pt;
+    font-style: italic;
+    font-weight: normal;
+}
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .headeremphasisfixed {
+    background-color: #ffffff;
+    border: 1px solid #dddfe4;
+    color: #1d2025;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 9pt;
+    font-style: italic;
+    font-weight: normal;
+}
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .headerempty {
+    background-color: #ffffff;
+    border: 1px solid #dddfe4;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 9pt;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .headerfixed {
+    background-color: #ffffff;
+    border: 1px solid #dddfe4;
+    color: #1d2025;
+    font-family: 'Courier New', Courier;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: normal;
+}
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .headersandfooters {
+    background-color: #ffffff;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 9pt;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .headerstrong {
+    background-color: #ffffff;
+    border: 1px solid #dddfe4;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 9pt;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .headerstrongfixed {
+    background-color: #ffffff;
+    border: 1px solid #dddfe4;
+    color: #1d2025;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 9pt;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .heading1 {
+    background-color: #ffffff;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 34pt;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .heading2 {
+    background-color: #ffffff;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 27pt;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .heading3 {
+    background-color: #ffffff;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 21pt;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .heading4 {
+    background-color: #ffffff;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 17pt;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .heading5 {
+    background-color: #ffffff;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 11pt;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .heading6 {
+    background-color: #ffffff;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 9pt;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .index {
+    background-color: #ffffff;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 10.5pt;
+    font-style: normal;
+    font-weight: normal;
+}
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .indexaction, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .indexitem {
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 10.5pt;
+    font-style: normal;
+    font-weight: normal;
+    list-style-type: none;
+    margin-left: 6pt;
+}
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .indexprocname {
+    background-color: #ffffff;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 9pt;
+    font-style: normal;
+    font-weight: normal;
+}
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .indextitle {
+    background-color: #ffffff;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 9pt;
+    font-style: italic;
+    font-weight: bold;
+}
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .layoutcontainer, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .layoutregion {
+    border-width: 0;
+    border-spacing: 30px;
+}
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .linecontent {
+    background-color: #ffffff;
+    border: 1px solid #ebedef;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 10.5pt;
+    font-style: normal;
+    font-weight: normal;
+}
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 a:link { color: #525f70 }
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .list {
+    background-color: #ffffff;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 10.5pt;
+    font-style: normal;
+    font-weight: normal;
+    list-style-type: disc;
+}
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .list10 {
+    background-color: #ffffff;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 10.5pt;
+    font-style: normal;
+    font-weight: normal;
+    list-style-type: square;
+}
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .list2 {
+    background-color: #ffffff;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 10.5pt;
+    font-style: normal;
+    font-weight: normal;
+    list-style-type: circle;
+}
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .list3, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .list4, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .list5, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .list6, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .list7, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .list8, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .list9 {
+    background-color: #ffffff;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 10.5pt;
+    font-style: normal;
+    font-weight: normal;
+    list-style-type: square;
+}
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .listitem {
+    background-color: #ffffff;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 10.5pt;
+    font-style: normal;
+    font-weight: normal;
+    list-style-type: disc;
+}
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .listitem10 {
+    background-color: #ffffff;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 10.5pt;
+    font-style: normal;
+    font-weight: normal;
+    list-style-type: square;
+}
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .listitem2 {
+    background-color: #ffffff;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 10.5pt;
+    font-style: normal;
+    font-weight: normal;
+    list-style-type: circle;
+}
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .listitem3, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .listitem4, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .listitem5, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .listitem6, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .listitem7, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .listitem8, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .listitem9 {
+    background-color: #ffffff;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 10.5pt;
+    font-style: normal;
+    font-weight: normal;
+    list-style-type: square;
+}
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .note {
+    background-color: #ffffff;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 10.5pt;
+    font-style: normal;
+    font-weight: normal;
+}
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .notebanner {
+    background-color: #ffffff;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 10.5pt;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .notecontent {
+    background-color: #ffffff;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 10.5pt;
+    font-style: normal;
+    font-weight: normal;
+}
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .notecontentfixed {
+    background-color: #ffffff;
+    color: #1d2025;
+    font-family: 'Courier New', Courier;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: normal;
+}
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .output > colgroup {
+    border-left: 1px solid #1d2025;
+    border-right: 1px solid #1d2025;
+}
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .output > tbody, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .output > thead, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .output > tfoot {
+    border-top: 1px solid #1d2025;
+    border-bottom: 1px solid #1d2025;
+}
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .output { border: hidden; }
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .output {
+    background-color: #ffffff;
+    border: 1px solid #1d2025;
+    border-collapse: separate;
+    border-spacing: 1px;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 10.5pt;
+    font-style: normal;
+    font-weight: normal;
+    }
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .pageno {
+    background-color: #ffffff;
+    border-spacing: 0;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 9pt;
+    font-style: normal;
+    font-weight: bold;
+    text-align: right;
+    vertical-align: top;
+}
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .pages {
+    background-color: #ffffff;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 10.5pt;
+    font-style: normal;
+    font-weight: normal;
+    list-style-type: decimal;
+    margin-left: 8px;
+    margin-right: 8px;
+}
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .pagesdate {
+    background-color: #ffffff;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 10.5pt;
+    font-style: normal;
+    font-weight: normal;
+    width: 100%;
+}
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .pagesitem {
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 10.5pt;
+    font-style: normal;
+    font-weight: normal;
+    list-style-type: none;
+    margin-left: 6pt;
+}
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .pagesproclabel, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .pagesprocname {
+    background-color: #ffffff;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 9pt;
+    font-style: normal;
+    font-weight: normal;
+}
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .pagestitle {
+    background-color: #ffffff;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 9pt;
+    font-style: italic;
+    font-weight: bold;
+}
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .paragraph {
+    background-color: #ffffff;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 10.5pt;
+    font-style: normal;
+    font-weight: normal;
+}
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .parskip > col, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .parskip > colgroup > col, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .parskip > colgroup, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .parskip > tr, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .parskip > * > tr, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .parskip > thead, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .parskip > tbody, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .parskip > tfoot { border: none; }
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .parskip {
+    border: none;
+    border-spacing: 0;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 9pt;
+    font-style: normal;
+    font-weight: bold;
+    }
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .prepage {
+    background-color: #ffffff;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 10.5pt;
+    font-style: normal;
+    font-weight: normal;
+    text-align: left;
+}
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .proctitle {
+    background-color: #ffffff;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 9pt;
+    font-style: normal;
+    font-weight: normal;
+}
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .proctitlefixed {
+    background-color: #ffffff;
+    color: #1d2025;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 9pt;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .rowfooter {
+    background-color: #ffffff;
+    border: 1px solid #dddfe4;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 9pt;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .rowfooteremphasis {
+    background-color: #ffffff;
+    border: 1px solid #dddfe4;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 9pt;
+    font-style: italic;
+    font-weight: normal;
+}
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .rowfooteremphasisfixed {
+    background-color: #ffffff;
+    border: 1px solid #dddfe4;
+    color: #1d2025;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 9pt;
+    font-style: italic;
+    font-weight: normal;
+}
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .rowfooterempty {
+    background-color: #ffffff;
+    border: 1px solid #dddfe4;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 9pt;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .rowfooterfixed {
+    background-color: #ffffff;
+    border: 1px solid #dddfe4;
+    color: #1d2025;
+    font-family: 'Courier New', Courier;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: normal;
+}
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .rowfooterstrong {
+    background-color: #ffffff;
+    border: 1px solid #dddfe4;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 9pt;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .rowfooterstrongfixed {
+    background-color: #ffffff;
+    border: 1px solid #dddfe4;
+    color: #1d2025;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 9pt;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .rowheader {
+    background-color: #ffffff;
+    border: 1px solid #dddfe4;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 9pt;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .rowheaderemphasis {
+    background-color: #ffffff;
+    border: 1px solid #dddfe4;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 9pt;
+    font-style: italic;
+    font-weight: normal;
+}
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .rowheaderemphasisfixed {
+    background-color: #ffffff;
+    border: 1px solid #dddfe4;
+    color: #1d2025;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 9pt;
+    font-style: italic;
+    font-weight: normal;
+}
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .rowheaderempty {
+    background-color: #ffffff;
+    border: 1px solid #dddfe4;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 9pt;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .rowheaderfixed {
+    background-color: #ffffff;
+    border: 1px solid #dddfe4;
+    color: #1d2025;
+    font-family: 'Courier New', Courier;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: normal;
+}
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .rowheaderstrong {
+    background-color: #ffffff;
+    border: 1px solid #dddfe4;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 9pt;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .rowheaderstrongfixed {
+    background-color: #ffffff;
+    border: 1px solid #dddfe4;
+    color: #1d2025;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 9pt;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .systemfooter, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .systemfooter10, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .systemfooter2, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .systemfooter3, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .systemfooter4, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .systemfooter5, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .systemfooter6, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .systemfooter7, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .systemfooter8, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .systemfooter9 {
+    background-color: #ffffff;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 10.5pt;
+    font-style: normal;
+    font-weight: normal;
+}
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .systemtitle, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .systemtitle10, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .systemtitle2, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .systemtitle3, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .systemtitle4, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .systemtitle5, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .systemtitle6, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .systemtitle7, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .systemtitle8, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .systemtitle9 {
+    background-color: #ffffff;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 13.5pt;
+    font-style: normal;
+    font-weight: normal;
+}
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .systitleandfootercontainer > col, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .systitleandfootercontainer > colgroup > col, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .systitleandfootercontainer > colgroup, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .systitleandfootercontainer > tr, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .systitleandfootercontainer > * > tr, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .systitleandfootercontainer > thead, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .systitleandfootercontainer > tbody, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .systitleandfootercontainer > tfoot { border: none; }
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .systitleandfootercontainer {
+    background-color: #ffffff;
+    border: none;
+    border-spacing: 1px;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 10.5pt;
+    font-style: normal;
+    font-weight: normal;
+    width: 100%;
+}
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .table > col, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .table > colgroup > col {
+    border-left: 1px solid #c1c1c1;
+    border-right: 0 solid #c1c1c1;
+}
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .table > tr, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .table > * > tr {
+    border-top: 1px solid #c1c1c1;
+    border-bottom: 0 solid #c1c1c1;
+}
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .table { border: hidden; }
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .table {
+    border-color: #c1c1c1;
+    border-style: solid;
+    border-width: 1px 0 0 1px;
+    border-collapse: collapse;
+    border-spacing: 0;
+    }
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .titleandnotecontainer > col, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .titleandnotecontainer > colgroup > col, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .titleandnotecontainer > colgroup, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .titleandnotecontainer > tr, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .titleandnotecontainer > * > tr, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .titleandnotecontainer > thead, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .titleandnotecontainer > tbody, .ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .titleandnotecontainer > tfoot { border: none; }
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .titleandnotecontainer {
+    background-color: #ffffff;
+    border: none;
+    border-spacing: 1px;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 10.5pt;
+    font-style: normal;
+    font-weight: normal;
+    width: 100%;
+}
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .titlesandfooters {
+    background-color: #ffffff;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 9pt;
+    font-style: normal;
+    font-weight: normal;
+}
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .usertext {
+    background-color: #ffffff;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 10.5pt;
+    font-style: normal;
+    font-weight: normal;
+}
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 a:visited { color: #626f80 }
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .warnbanner {
+    background-color: #ffffff;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 10.5pt;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .warncontent {
+    background-color: #ffffff;
+    color: #1d2025;
+    font-family: 'Anova UI', Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: 10.5pt;
+    font-style: normal;
+    font-weight: normal;
+}
+.ods_71ABB124-DD15-4248-8DD1-6E8211DB1A78 .warncontentfixed {
+    background-color: #ffffff;
+    color: #1d2025;
+    font-family: 'Courier New', Courier;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: normal;
+}
+/*]]>*/
+</style>
+</head>
+<body class="body">
+<div id="div_71ABB124-DD15-4248-8DD1-6E8211DB1A78" class="c body">
+<h1 class="body toc">Results:03_weekly_panel.sas</h1>
+<section data-name="Means" data-sec-type="proc">
+<div id="IDX" class="proc_title_group">
+<p class="c proctitle">The MEANS Procedure</p>
+</div>
+<h1 class="contentprocname toc">The Means Procedure</h1>
+<article aria-label="Summary statistics">
+<h1 class="contentitem toc">Summary statistics</h1>
+<table class="table" style="border-spacing: 0" aria-label="Summary statistics">
+<caption aria-label="Summary statistics"></caption>
+<colgroup><col/><col/><col/></colgroup><colgroup><col/><col/><col/><col/><col/></colgroup>
+<thead>
+<tr>
+<th class="b header" scope="col">premise_type</th>
+<th class="r b header" scope="col">N Obs</th>
+<th class="b header" scope="col">Variable</th>
+<th class="r b header" scope="col">N</th>
+<th class="r b header" scope="col">N Miss</th>
+<th class="r b header" scope="col">Mean</th>
+<th class="r b header" scope="col">Minimum</th>
+<th class="r b header" scope="col">Maximum</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th class="t data">Hypermarket</th>
+<th class="r t data">9887</th>
+<th class="data">
+<div class="stacked-cell">
+<div>median_price_std</div>
+<div>n_premises</div>
+</div>
+</th>
+<td class="r data">
+<div class="stacked-cell">
+<div class="r">9887</div>
+<div class="r">9887</div>
+</div>
+</td>
+<td class="r data">
+<div class="stacked-cell">
+<div class="r">0</div>
+<div class="r">0</div>
+</div>
+</td>
+<td class="r data">
+<div class="stacked-cell">
+<div class="r">9.64</div>
+<div class="r">7.35</div>
+</div>
+</td>
+<td class="r data">
+<div class="stacked-cell">
+<div class="r">0.31</div>
+<div class="r">1.00</div>
+</div>
+</td>
+<td class="r data">
+<div class="stacked-cell">
+<div class="r">26.76</div>
+<div class="r">27.00</div>
+</div>
+</td>
+</tr>
+<tr>
+<th class="t data">Kedai Runcit</th>
+<th class="r t data">6555</th>
+<th class="data">
+<div class="stacked-cell">
+<div>median_price_std</div>
+<div>n_premises</div>
+</div>
+</th>
+<td class="r data">
+<div class="stacked-cell">
+<div class="r">6555</div>
+<div class="r">6555</div>
+</div>
+</td>
+<td class="r data">
+<div class="stacked-cell">
+<div class="r">0</div>
+<div class="r">0</div>
+</div>
+</td>
+<td class="r data">
+<div class="stacked-cell">
+<div class="r">9.88</div>
+<div class="r">9.58</div>
+</div>
+</td>
+<td class="r data">
+<div class="stacked-cell">
+<div class="r">0.34</div>
+<div class="r">1.00</div>
+</div>
+</td>
+<td class="r data">
+<div class="stacked-cell">
+<div class="r">29.90</div>
+<div class="r">61.00</div>
+</div>
+</td>
+</tr>
+<tr>
+<th class="t data">Pasar Basah</th>
+<th class="r t data">10012</th>
+<th class="data">
+<div class="stacked-cell">
+<div>median_price_std</div>
+<div>n_premises</div>
+</div>
+</th>
+<td class="r data">
+<div class="stacked-cell">
+<div class="r">10012</div>
+<div class="r">10012</div>
+</div>
+</td>
+<td class="r data">
+<div class="stacked-cell">
+<div class="r">0</div>
+<div class="r">0</div>
+</div>
+</td>
+<td class="r data">
+<div class="stacked-cell">
+<div class="r">10.69</div>
+<div class="r">12.90</div>
+</div>
+</td>
+<td class="r data">
+<div class="stacked-cell">
+<div class="r">0.34</div>
+<div class="r">1.00</div>
+</div>
+</td>
+<td class="r data">
+<div class="stacked-cell">
+<div class="r">30.00</div>
+<div class="r">41.00</div>
+</div>
+</td>
+</tr>
+<tr>
+<th class="t data">Pasar Mini</th>
+<th class="r t data">9218</th>
+<th class="data">
+<div class="stacked-cell">
+<div>median_price_std</div>
+<div>n_premises</div>
+</div>
+</th>
+<td class="r data">
+<div class="stacked-cell">
+<div class="r">9218</div>
+<div class="r">9218</div>
+</div>
+</td>
+<td class="r data">
+<div class="stacked-cell">
+<div class="r">0</div>
+<div class="r">0</div>
+</div>
+</td>
+<td class="r data">
+<div class="stacked-cell">
+<div class="r">10.38</div>
+<div class="r">14.55</div>
+</div>
+</td>
+<td class="r data">
+<div class="stacked-cell">
+<div class="r">0.32</div>
+<div class="r">1.00</div>
+</div>
+</td>
+<td class="r data">
+<div class="stacked-cell">
+<div class="r">27.60</div>
+<div class="r">71.00</div>
+</div>
+</td>
+</tr>
+<tr>
+<th class="t data">Pasar Raya / Supermarket</th>
+<th class="r t data">10257</th>
+<th class="data">
+<div class="stacked-cell">
+<div>median_price_std</div>
+<div>n_premises</div>
+</div>
+</th>
+<td class="r data">
+<div class="stacked-cell">
+<div class="r">10257</div>
+<div class="r">10257</div>
+</div>
+</td>
+<td class="r data">
+<div class="stacked-cell">
+<div class="r">0</div>
+<div class="r">0</div>
+</div>
+</td>
+<td class="r data">
+<div class="stacked-cell">
+<div class="r">9.86</div>
+<div class="r">29.87</div>
+</div>
+</td>
+<td class="r data">
+<div class="stacked-cell">
+<div class="r">0.32</div>
+<div class="r">1.00</div>
+</div>
+</td>
+<td class="r data">
+<div class="stacked-cell">
+<div class="r">28.00</div>
+<div class="r">107.00</div>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</article>
+</section>
+</div>
+</body>
+</html>

@@ -28,6 +28,12 @@ sas_export:
   recent_months: 6   # keep only the latest N months
   top_items: 25      # keep the N focus items with the most price records
 
+# DuckDB resources. Lower memory_limit if you see "Out of Memory" errors;
+# DuckDB then spills to data/tmp on disk instead of failing.
+duckdb:
+  memory_limit: "3GB"
+  threads: 4
+
 # File locations (relative to the project root)
 paths:
   raw: "data/raw"
@@ -35,6 +41,7 @@ paths:
   processed: "data/processed"
   sample: "data/sample"
   warehouse: "data/grocery.duckdb"
+  tmp: "data/tmp"
   sql: "sql"
 
 # Data sources
